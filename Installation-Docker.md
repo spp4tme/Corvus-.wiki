@@ -5,13 +5,17 @@ Chaque [release](Releases-et-paquets) publie l'image dans le registre de GitHub.
 
 ```bash
 docker run -d --name corvus --restart unless-stopped --network host -v corvus-data:/data \
-  -e TZ=Europe/Paris ghcr.io/spp4tme/corvus:latest        # ou une version précise : ghcr.io/spp4tme/corvus:1.0.1
+  -e TZ=Europe/Paris -e CORVUS_MASTER_PASSPHRASE='une longue phrase unique' \
+  ghcr.io/spp4tme/corvus:latest        # ou une version précise : ghcr.io/spp4tme/corvus:1.1.0
 docker exec corvus node server/cli.js token               # afficher le token d'accès
 sudo tailscale serve --bg --https=443 http://127.0.0.1:7680
 ```
 
 > Si `docker pull` répond « denied » ou « not found » : la page *Packages* du dépôt doit être en visibilité **Public**
 > (Package settings → Danger Zone → Change visibility), ce que GitHub ne fait pas tout seul pour un premier paquet.
+
+> **Définissez `CORVUS_MASTER_PASSPHRASE`** (ci-dessus) : sans elle, le volume `/data` contient la clé qui déchiffre les secrets de vos hôtes. Un bandeau
+> d'avertissement s'affiche aux administrateurs tant qu'elle manque.
 
 ## Avec Compose
 

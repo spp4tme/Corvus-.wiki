@@ -41,12 +41,14 @@ Un numéro qui ne concorde pas, ou une section absente du CHANGELOG, fait échou
 
 ## Numérotation
 
-[SemVer](https://semver.org/lang/fr/). Le protocole de l'agent et les données restent compatibles entre les versions 0.2.x et 1.0.x.
+[SemVer](https://semver.org/lang/fr/). Le protocole de l'agent et les données restent compatibles entre les versions 0.2.x, 1.0.x et 1.1.x.
 
 ## Historique résumé
 
 | Version | Contenu |
 |---|---|
+| **1.1.0** | Comparer, recherche et export des replays, boutons des notifications, copie d'hôte à hôte, Partager vers Corvus ; audit de sécurité (jetons d'API, lectures sensibles, passphrase maître, SQLite de l'agent) |
+| **1.0.2** | Messages de l'interface renvoyant au wiki |
 | **1.0.1** | Correctif du contrôle de rôle (casse, `/` final) |
 | **1.0.0** | Installation de l'agent en une commande, fanotify |
 | **0.2.1** | Nouveau logo ; durcissements Rembobiner, enregistrements, productivité |

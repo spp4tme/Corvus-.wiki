@@ -20,7 +20,13 @@
 - [Barre de commande](Barre-de-commande)
 - [Claude Code](Claude-Code)
 - [Notifications](Notifications)
-- [Enregistrements et partage](Enregistrements-et-partage)
+- [Enregistrements et recherche](Enregistrements-et-partage)
+
+**Nouveau en 1.1**
+- [Comparer](Comparer)
+- [Copie d'hôte à hôte](Copie-d-hote-a-hote)
+- [Partager vers Corvus](Partager-vers-Corvus)
+- [Raccourci iPhone](Raccourci-iPhone)
 
 **L'agent**
 - [Vue d'ensemble](Agent-vue-d-ensemble)
@@ -34,6 +40,7 @@
 - [Protocole](Agent-protocole)
 
 **Référence**
+- [API](API)
 - [Sécurité](Securite)
 - [Architecture](Architecture)
 - [Releases](Releases-et-paquets)

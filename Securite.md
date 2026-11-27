@@ -29,8 +29,13 @@ flowchart TD
 
 - Comptes nominatifs : mot de passe (12 caractères minimum, haché **scrypt**) + **TOTP obligatoire** (anti-rejeu).
 - Le token d'amorçage ne sert qu'à créer le premier administrateur.
-- Rôles : administrateur, opérateur, lecture seule ; droits par hôte, par groupe ou « tous » ; un hôte non accordé est **invisible**.
-- Cookie `HttpOnly; SameSite=Strict` (+ `Secure` en HTTPS), 30 jours. Jetons d'API `cvu_…` personnels, révocables, stockés hachés.
+- Rôles : administrateur, opérateur, lecture seule ; droits par hôte, par groupe ou « tous » ; un hôte non accordé est **invisible** (404).
+- **Deux barrières** : un contrôle central (`access.js`) **et** une seconde barrière dans chaque routeur, qui revérifie le droit sur l'hôte : une route
+  oubliée ou une variante de chemin (casse, `/` final, `%61`) ne contourne rien.
+- **Un « lecteur » ne lit ni les journaux système, ni le pare-feu, ni les comptes de l'hôte, ni l'historique des fichiers** (réservés aux opérateurs depuis la 1.1) ;
+  geler ou arrêter un processus par l'agent (root) est réservé à l'**administrateur de l'hôte**.
+- Cookie `HttpOnly; SameSite=Strict` (+ `Secure` en HTTPS), 30 jours. Jetons d'API `cvu_…` personnels, révocables, stockés hachés. **Un jeton ne peut ni créer de jeton, ni enregistrer de passkey, ni créer de compte** (il
+  faut une session de navigateur) : un jeton volé ne peut pas se perpétuer. Les jetons **n'expirent pas** : révoquez-les.
 - Limitation des échecs par IP **et** par identifiant : délai exponentiel (0,25 s → 8 s), blocage 15 minutes après 10 échecs, réponse en
   temps constant que le compte existe ou non.
 - **Passkeys** (option) : vérification de l'utilisateur exigée, défi à usage unique (5 min), origine et domaine vérifiés, compteur
@@ -38,14 +43,15 @@ flowchart TD
 
 Détails : [Comptes et rôles](Comptes-et-roles).
 
-## Journal d'audit infalsifiable
+## Journal d'audit à chaînage cryptographique
 
 Connexions (réussies et échouées), terminaux, transferts SFTP, git, Docker, processus, comptes, hôtes, sauvegardes : chaque entrée indique
 le compte, l'IP et l'hôte. Chaque entrée contient l'empreinte SHA-256 de la précédente : *Journal → Vérifier l'intégrité* recalcule toute
-la chaîne et signale la première entrée modifiée ou supprimée. Le journal n'est **jamais purgé**.
+la chaîne et signale la première entrée modifiée ou supprimée. Le journal n'est **jamais purgé**. On ne dit pas « infalsifiable » : toute modification est **détectable**, pas impossible.
 
-**Limite** : un attaquant root sur le serveur Corvus peut recalculer toute la chaîne. Notez l'empreinte de tête affichée (ou exportez-la)
-pour comparer plus tard.
+**Limite** : un attaquant root sur le serveur Corvus peut recalculer toute la chaîne. **Notez l'empreinte de tête ailleurs que sur le serveur** :
+`sudo corvus journal-head` (ou `node server/cli.js journal-head`) affiche l'empreinte, le nombre d'entrées et l'état de la chaîne (code de sortie 2
+si elle est rompue). Comparez-la de temps en temps.
 
 ## API et navigateur
 
@@ -61,7 +67,9 @@ pour comparer plus tard.
 - Mots de passe, clés privées et passphrases : **AES-256-GCM**, clé de données elle-même chiffrée par une clé dérivée (**scrypt**) de
   `CORVUS_MASTER_PASSPHRASE` si définie, sinon du token d'amorçage. Fichiers en 600, dossier en 700.
 - Les secrets ne sont **jamais renvoyés** au navigateur (seulement `hasPassword` / `hasKey`).
-- **Définissez une passphrase maître** : sans elle, voler le dossier de données donne accès aux secrets.
+- **Définissez une passphrase maître** : sans elle, voler le dossier de données donne accès aux secrets. Corvus vous le dit : **avertissement bloquant à
+  l'installation** (le script `install-linux.sh` demande de définir la passphrase ou de taper « je comprends » ; sans terminal, la première
+  installation s'arrête sauf `--accept-no-passphrase`), **bandeau permanent** pour les administrateurs et alerte dans *Réglages → Stockage*.
 
 ## SSH
 
@@ -88,6 +96,23 @@ session, seuls les services de push des navigateurs sont contactés.
 Authentification mutuelle Ed25519, aucune commande shell, actions nommées validées, droits opt-in, secrets jamais copiés :
 [L'agent : vue d'ensemble](Agent-vue-d-ensemble) et [Protocole](Agent-protocole).
 
+## Nouveautés 1.1 : surface d'attaque
+
+| Fonction | Contrôles |
+|---|---|
+| [Comparer](Comparer) | lecteur sur chaque hôte (404 avant toute lecture), valeurs sensibles masquées côté serveur, révélation journalisée |
+| [Recherche dans les replays](Enregistrements-et-partage) | mêmes droits que la relecture, sans index (rien en clair sur disque), requête jamais journalisée |
+| [Boutons des notifications](Notifications) | push sans contenu ; boutons calculés par compte ; « Isoler… » ouvre la confirmation, n'isole jamais |
+| [Copie d'hôte à hôte](Copie-d-hote-a-hote) | droits des deux hôtes, pas d'écrasement sans confirmation, liens non suivis, atomique, bornes |
+| [Partager vers Corvus](Partager-vers-Corvus) | rien d'envoyé sans choix, stockage propre au compte, dépôts d'autres sites refusés |
+
+## Audits
+
+- [`docs/audit-1.1.0.md`](https://github.com/spp4tme/Corvus-/blob/main/docs/audit-1.1.0.md) : ce qui a été trouvé, corrigé, **et ce qui reste ouvert ou n'a pas pu être vérifié**.
+- [`docs/modele-de-menace.md`](https://github.com/spp4tme/Corvus-/blob/main/docs/modele-de-menace.md) : actifs, adversaires, ce que Corvus protège et ne protège pas.
+- [`SECURITY.md`](https://github.com/spp4tme/Corvus-/blob/main/SECURITY.md) : signaler une vulnérabilité (privé, via GitHub Security Advisories), versions prises en charge, périmètre.
+- Chaîne de livraison : actions GitHub épinglées par empreinte de commit, `npm audit` et `cargo audit` en CI, CodeQL, OpenSSF Scorecard, Dependabot.
+
 ## Que faire si…
 
 | Situation | Action |
@@ -96,12 +121,12 @@ Authentification mutuelle Ed25519, aucune commande shell, actions nommées valid
 | **Appareil perdu** | Un administrateur désactive le compte ou réinitialise son TOTP (coupe ses sessions) ; retirez l'appareil du tailnet |
 | **Administrateur unique qui perd son TOTP** | Voir [Comptes et rôles](Comptes-et-roles#perdu-son-totp-) |
 | **Alerte host key** | Ne vous connectez pas tant que vous n'avez pas vérifié l'empreinte |
-| **Jeton d'API exposé** | Révoquez-le dans Corvus |
+| **Jeton d'API exposé** | Révoquez-le dans *Réglages → Mon compte → Jetons d'API* |
 | **Soupçon de ransomware** | [Anti-ransomware](Anti-ransomware), [Isolement](Isolement-reseau), puis [Rembobiner](Rembobiner) |
 
 ## Signaler une faille
 
-Ouvrez une issue sur le dépôt sans détail exploitable, ou contactez le mainteneur par GitHub. Ne publiez pas d'exploit.
+**En privé** : [Security → Report a vulnerability](https://github.com/spp4tme/Corvus-/security/advisories/new) (GitHub Security Advisories). Ne publiez pas d'exploit ; voir [`SECURITY.md`](https://github.com/spp4tme/Corvus-/blob/main/SECURITY.md).
 
 ## Ce qui n'est pas couvert
 

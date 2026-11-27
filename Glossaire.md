@@ -6,6 +6,7 @@
 | **Anomalie** | Élément jamais vu pendant l'apprentissage de l'empreinte du normal (programme, destination, port). Elle rejoint « À examiner » |
 | **Asciicast** | Format d'enregistrement de terminal utilisé pour les sessions |
 | **Bac à sable** | Environnement isolé (OverlayFS, sans réseau, capacités retirées) où [Prévisualiser](Previsualiser) exécute une commande |
+| **Barrière (seconde)** | Contrôle de droits refait dans chaque routeur, en plus du contrôle central : une route oubliée ne contourne rien |
 | **Canary / fichier piège** | Faux fichier `!corvus-leurre-*` dont la modification signale une attaque |
 | **Capabilities (CAP_*)** | Droits fins du noyau Linux, accordés à l'agent par le drop-in `full.conf` |
 | **Co-pilote** | Mode de partage où un autre compte peut taper dans votre terminal |
@@ -25,6 +26,7 @@
 | **nftables** | Pare-feu du noyau Linux utilisé pour l'isolement |
 | **OSC 7 / 52 / 777** | Séquences d'échappement du terminal : dossier courant, presse-papiers, notification |
 | **OverlayFS** | Système de fichiers superposé : lecture seule dessous, changements dessus |
+| **Partager vers Corvus** | Envoi d'un fichier depuis le menu Partager du système (`share_target` de la PWA) ; indisponible sur iPhone |
 | **Passkey** | Connexion sans mot de passe par l'appareil (WebAuthn) |
 | **PWA** | Application web installable sur l'écran d'accueil |
 | **Radiographie** | Vue des processus et des connexions d'un hôte |
@@ -34,6 +36,7 @@
 | **Spectateur** | Mode de partage en lecture seule |
 | **tailnet** | Votre réseau privé Tailscale |
 | **Tailscale Serve** | Publication d'un service en HTTPS sur le tailnet seulement |
+| **Raccourci (Apple)** | Automatisation de l'application Raccourcis : sur iPhone, elle remplace le menu Partager de la PWA |
 | **TOFU** | « Trust on first use » : la clé d'un hôte est mémorisée à la première connexion, un changement est signalé |
 | **TOTP** | Code à usage unique de 6 chiffres renouvelé toutes les 30 s |
 | **tmux** | Multiplexeur de terminal qui garde une session vivante malgré une coupure |

@@ -15,7 +15,7 @@ aussi les programmes de moins de 2 s. Un processus est identifié sans ambiguït
 
 ### Geler, dégeler, arrêter
 
-Trois actions sont possibles sur un processus, avec **confirmation** et trace dans le journal :
+Trois actions sont possibles sur un processus, réservées à l'**administrateur de l'hôte** (l'agent est root ; depuis la 1.1), avec **confirmation** et trace dans le journal :
 
 | Action | Signal |
 |---|---|

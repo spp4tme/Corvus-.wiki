@@ -26,6 +26,9 @@ prévisualiser une commande risquée, radiographier les processus, détecter l'i
 | Windows ou macOS | [Installation sur Windows et macOS](Installation-Windows-et-macOS) |
 | L'utiliser depuis le téléphone, en HTTPS | [Tailscale et PWA](Tailscale-et-PWA) |
 | Protéger un hôte avec l'agent | [L'agent : vue d'ensemble](Agent-vue-d-ensemble) puis [installation de l'agent](Agent-installation) |
+| Comparer une configuration entre hôtes | [Comparer](Comparer) |
+| Envoyer une photo vers un hôte | [Partager vers Corvus](Partager-vers-Corvus), [Raccourci iPhone](Raccourci-iPhone) |
+| Scripter Corvus | [API](API) |
 | Comprendre la sécurité | [Sécurité](Securite) |
 | Résoudre un problème | [Dépannage](Depannage) |
 
@@ -41,7 +44,14 @@ prévisualiser une commande risquée, radiographier les processus, détecter l'i
 
 **Utiliser**
 [Fonctionnalités](Fonctionnalites) · [Terminal sur mobile](Terminal-sur-mobile) · [Barre de commande et annulation](Barre-de-commande) ·
-[Claude Code](Claude-Code) · [Notifications](Notifications) · [Enregistrements et partage](Enregistrements-et-partage)
+[Claude Code](Claude-Code) · [Notifications](Notifications) · [Enregistrements, recherche et partage](Enregistrements-et-partage)
+
+**Nouveau en 1.1**
+[Comparer](Comparer) · [Copie d'hôte à hôte](Copie-d-hote-a-hote) · [Partager vers Corvus](Partager-vers-Corvus) ·
+[Raccourci iPhone](Raccourci-iPhone) · [Recherche dans les replays](Enregistrements-et-partage) · [Boutons des notifications](Notifications)
+
+**Automatiser**
+[API](API)
 
 **Défendre avec l'agent**
 [Vue d'ensemble](Agent-vue-d-ensemble) · [Installation](Agent-installation) · [Droits](Agent-droits) ·
@@ -56,7 +66,7 @@ prévisualiser une commande risquée, radiographier les processus, détecter l'i
 
 - **Il reste chez vous** : pas de compte, pas de cloud tiers, pas de télémétrie. Corvus s'appuie sur Tailscale, il ne réinvente pas le VPN.
 - **Il est honnête** : règles et statistiques, **jamais d'IA** dans l'application. Toute action destructive demande une confirmation
-  explicite et laisse une trace dans un journal infalsifiable.
+  explicite et laisse une trace dans un journal à chaînage cryptographique (toute modification est détectable).
 - **Il est léger** : environ 100 Mo de RAM pour Corvus sur un Raspberry Pi ; l'agent est un binaire statique de 3 Mo.
 - **Il est vérifiable** : dépendances du serveur 100 % JavaScript (`npm run check:pure`), tests sur x86_64 et ARM64, binaires publiés avec leur SHA-256.
 

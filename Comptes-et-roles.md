@@ -19,8 +19,10 @@ permet plus de se connecter (il reste la clé du coffre si aucune passphrase ma�
 | Rôle | Peut |
 |---|---|
 | **Administrateur** | Tout : comptes, hôtes, agents, réglages ; la restauration de fichiers (Rembobiner) exige d'être administrateur de l'hôte |
-| **Opérateur** | Utiliser les hôtes qui lui sont accordés (terminal, fichiers, git, supervision…) |
-| **Lecture seule** | Consulter, sans agir |
+| **Opérateur** | Utiliser les hôtes qui lui sont accordés (terminal, fichiers, git, supervision…), lire les journaux système, le pare-feu et les comptes de l'hôte, acquitter les alertes, copier des fichiers entre hôtes |
+| **Lecture seule** | Consulter (hôtes, fichiers lisibles par le compte SSH, supervision, services, mises à jour, enregistrements de **ses** sessions), sans agir ni lire les journaux système, le pare-feu, les comptes de l'hôte ou l'historique des fichiers |
+
+**Depuis la 1.1** : geler, dégeler ou arrêter un processus par l'agent, l'isolement réseau, la restauration de fichiers et toute action de la section *Admin* qui modifie exigent d'être **administrateur de l'hôte**.
 
 Les droits se donnent **par hôte, par groupe, ou « tous les hôtes »**. Un droit ne dépasse jamais le rôle du compte. Un hôte non
 accordé est **invisible** (réponse 404). Un seul contrôle d'accès (`server/lib/access.js`) décide pour toutes les routes : toute
@@ -34,8 +36,10 @@ Le dernier administrateur est protégé : il ne peut être ni supprimé, ni rét
 
 ## Jetons d'API
 
-Des jetons personnels (`cvu_…`) permettent de scripter l'API avec `Authorization: Bearer`. Ils sont révocables, stockés hachés, et
-valent **pour l'API seulement** (pas pour ouvrir une session dans l'interface).
+Des jetons personnels (`cvu_…`) permettent de scripter l'API avec `Authorization: Bearer` ([API](API)). Ils sont révocables, stockés hachés, et
+valent **pour l'API seulement** (pas pour ouvrir une session dans l'interface). **Depuis la 1.1, un jeton ne peut ni créer de jeton, ni enregistrer
+de passkey, ni changer de mot de passe, ni gérer les comptes** : ces actions exigent une session de navigateur (`403 SESSION_REQUIRED`). Un jeton **n'expire pas** :
+révoquez-le dès qu'il a servi.
 
 ```bash
 curl -H "Authorization: Bearer $CORVUS_API_TOKEN" https://<machine>.<tailnet>.ts.net/api/hosts

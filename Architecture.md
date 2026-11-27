@@ -47,11 +47,13 @@ server/                 Backend Node.js (Express + ws + ssh2)
   cli.js                npm run token / token:rotate
   lib/                  auth, vault (chiffrement), ssh (pool + TOFU), terminal, sftp, git,
                         monitor, proxy, push, journal, validate, shell (échappement), claude (sessions tmux),
-                        access (contrôle d'accès), agents, agent-install…
+                        access (contrôle d'accès + seconde barrière), agents, agent-install,
+                        diff + compare (comparer), castsearch + recorder (replays), copy (copie d'hôte à hôte)…
   db/                   SQLite : couche d'accès unique (index.js), migrations (schema.js), import des anciens JSON
   routes/               Routes REST par module
 public/                 PWA (vanilla JS, modules ES, sans build)
   index.html, sw.js, manifest.webmanifest, icons/
+  sw-actions.js, sw-share.js   logique pure du service worker (boutons des notifications, Partager vers Corvus), testée à part
   css/tokens.css        Source unique des valeurs de thème
   js/ui/                Composants partagés (boutons, champs, dialogues, graphiques…)
   js/views/             Une vue par module

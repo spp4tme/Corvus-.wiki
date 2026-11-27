@@ -25,6 +25,8 @@ Le test d'intégration de l'agent lance un vrai binaire : s'il est périmé, poi
 - **Comptes, passkeys, productivité** : rôles, droits par hôte, TOTP, WebAuthn, snippets, routines, annulation.
 - **Agent** (`test/agent.test.js` et tests Rust) : enrôlement, authentification mutuelle, tampon sans doublon, rembobinage, anti-ransomware,
   radiographie, isolement, installation en une commande.
+- **Audit de sécurité** (`test/audit.test.js`, `test/second-barrier.test.js`) : chaque correctif a d'abord eu un test qui échouait ; les routeurs sont aussi montés **sans** le contrôle central pour vérifier la seconde barrière.
+- **Nouveautés 1.1** : `compare`, `recordings-search`, `push-actions`, `copy` (deux faux sshd), `share` (service worker isolé dans une machine virtuelle).
 - **Interface** (`test/ui.test.js`) : Edge ou Chrome headless via `playwright-core` (aucun navigateur téléchargé), viewport **375 px**
   (mobile) et 1280 px. Vérifie l'absence de débordement horizontal, les cibles tactiles ≥ 44 px et l'absence d'erreurs JavaScript.
   Captures dans `test-results/`.
@@ -39,6 +41,12 @@ Le test d'intégration de l'agent lance un vrai binaire : s'il est périmé, poi
 | `real-openssh` | `test/real-ssh.test.js` contre un **vrai OpenSSH** (compte de test créé sur le runner) |
 | `agent` | Tests et compilation de l'agent Rust (`cross`, x86_64 et aarch64, cibles musl) |
 | `docker` | L'image se construit et répond sur `/api/health` |
+
+| `qualite` | `npm audit --omit=dev --audit-level=high`, `cargo clippy --all-targets -- -D warnings`, `cargo audit` (RustSec) |
+
+En plus : **CodeQL** (analyse statique du JavaScript, chaque push et chaque semaine), **OpenSSF Scorecard** (bonnes pratiques du dépôt), **Dependabot**
+(npm, cargo, GitHub Actions, Docker : propositions à relire). **Toutes les actions GitHub sont épinglées par empreinte de commit** (un test l'impose), et chaque
+workflow a des permissions minimales.
 
 Les échecs de tests sont remontés en **annotations** (les journaux GitHub exigent une connexion).
 

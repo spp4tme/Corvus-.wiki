@@ -9,6 +9,26 @@ Corvus surveille la sortie des terminaux et réagit à la séquence d'échappeme
 Corvus envoie aussi des notifications pour : un hôte injoignable plus de 5 minutes, un manque d'espace disque, une alerte de
 l'agent (élément inhabituel, fichier piège touché, rafale de fichiers chiffrés).
 
+## Boutons dans la notification (1.1)
+
+Une notification d'**alerte** peut proposer trois boutons ; le **serveur** décide lesquels, **pour votre compte** :
+
+| Bouton | Affiché si… | Effet |
+|---|---|---|
+| **Ouvrir** | toujours | ouvre Corvus à l'écran concerné (Radiographie de l'hôte, terminal…) |
+| **Acquitter** | l'alerte est ouverte et vous êtes au moins opérateur de l'hôte | acquitte l'alerte (droits vérifiés, journalisé) |
+| **Isoler…** | l'alerte est **critique** et vous êtes administrateur de l'hôte | ouvre l'**écran de confirmation** d'isolement : **jamais d'isolement en un seul tap** |
+
+Principes :
+
+- le **push reste sans contenu** (rien d'autre n'est transmis au service de push) ; le service worker récupère le détail et la liste des boutons
+  avec votre session (`GET /api/push/latest`) ;
+- le service worker n'ouvre que des adresses internes, et seules les actions connues sont acceptées ;
+- « Acquitter » utilise votre session (cookie `SameSite=Strict`) et l'en-tête anti-CSRF `X-Corvus: 1` ; un hôte qui ne vous est pas accordé répond 404 ;
+- sur **iOS**, Safari n'affiche pas les boutons : toucher la notification ouvre l'application.
+
+*Seule la logique est testée automatiquement ; l'affichage des boutons n'a pas été vérifié sur un vrai téléphone.*
+
 ## Prérequis
 
 - Corvus accessible en **HTTPS** ([Tailscale et PWA](Tailscale-et-PWA)) : le push l'exige.

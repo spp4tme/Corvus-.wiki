@@ -22,6 +22,9 @@ sudo corvus logs 200
 | Administrateur unique qui a perdu son TOTP | | [Comptes et rôles](Comptes-et-roles#perdu-son-totp-) |
 | Le jeton affiché au premier lancement ne permet plus de se connecter | Normal : il ne sert qu'à créer le premier compte | Connectez-vous avec votre compte et votre TOTP |
 | Un jeton d'API `cvu_…` ne permet pas d'ouvrir l'interface | Normal : il vaut pour l'API seulement | Utilisez-le avec `Authorization: Bearer` |
+| `403 SESSION_REQUIRED` avec un jeton | Normal depuis la 1.1 : créer un jeton, une passkey ou un compte, ou changer de mot de passe, exige une **session de navigateur** | Faites-le dans l'interface |
+| Bandeau « Aucune passphrase maître » | Les secrets sont chiffrés avec une clé stockée à côté de la base | Définissez `CORVUS_MASTER_PASSPHRASE` : [Installation Linux](Installation-Linux) |
+| `403` sur *Admin → Journal / Pare-feu / Comptes* ou sur l'historique de Rembobiner | Ces lectures exigent le rôle **opérateur** (1.1) | Demandez le droit à un administrateur |
 
 ## SSH, terminal, fichiers
 
@@ -34,6 +37,23 @@ sudo corvus logs 200
 | Le presse-papiers ne marche pas | Pas de HTTPS | Passez par `tailscale serve` |
 | Envoi de fichier refusé | Fichier > `MAX_UPLOAD_MB` (1024 Mo) | Augmentez la variable |
 | L'annulation de commande n'est pas proposée | Dossier courant inconnu (pas d'OSC 7) | [Barre de commande](Barre-de-commande#le-dossier-courant-osc-7) |
+
+## Comparer, copier, partager
+
+| Symptôme | Cause probable | Solution |
+|---|---|---|
+| Comparer : « Choisissez de 2 à 5 hôtes différents » | un seul hôte, des doublons ou plus de 5 | ajustez la sélection |
+| Comparer : une colonne affiche une erreur | fichier absent (404), binaire (415), > 512 Ko (413), non UTF-8 | les autres hôtes sont quand même comparés |
+| Une valeur affichée « •••••• » | valeur sensible masquée par le serveur | *Révéler les valeurs masquées* (journalisé) |
+| Copie : `409` | le fichier existe (écrasement : cochez la case ; un dossier existant n'est jamais fusionné) | renommez ou supprimez la destination |
+| Copie : `413` | plus que `COPY_MAX_MB` ou `COPY_MAX_FILES`, ou dossiers trop profonds | augmentez la limite ou copiez en plusieurs fois |
+| Copie : `429` | 2 copies déjà en cours pour votre compte | attendez ou annulez-en une |
+| Copie : « lien symbolique » | la source est un lien (jamais suivi) | copiez la cible elle-même |
+| Partager : « Mise à jour nécessaire » | le navigateur n'a pas la dernière version | fermez et rouvrez l'application |
+| Partager : « Connexion requise » | vous n'étiez pas connecté | connectez-vous, puis repartagez |
+| Partager : « origine refusée » | requête venue d'un autre site (ou d'un navigateur qui n'envoie pas `Sec-Fetch-Site`) | repartagez depuis le menu Partager du système ; sinon signalez-le |
+| Partager : rien sur iPhone | Safari ne gère pas le partage | [Raccourci iPhone](Raccourci-iPhone) |
+| Raccourci iPhone : `409` | un fichier du même nom existe | ajoutez la date au nom |
 
 ## Mobile et PWA
 

@@ -63,6 +63,18 @@ Il laisse passer Tailscale et le serveur Corvus, mais testez sur un hôte non cr
 Pour **héberger** Corvus, oui (script Windows, `npm start` sur macOS ; le script Windows n'a pas encore été éprouvé). Les **hôtes**
 supervisés doivent être Linux pour une supervision complète ; l'**agent** est pour Linux.
 
+### Puis-je envoyer une photo de mon iPhone vers un hôte ?
+Oui, avec un **Raccourci Apple** qui appelle l'API avec un jeton personnel : [Raccourci iPhone](Raccourci-iPhone). Safari ne permet pas à Corvus d'apparaître dans le menu Partager ; sur Android et ordinateur, c'est possible : [Partager vers Corvus](Partager-vers-Corvus).
+
+### Un jeton d'API volé peut-il me créer des accès cachés ?
+Non : depuis la 1.1, un jeton ne peut ni créer de jeton, ni enregistrer de passkey, ni créer de compte. Il agit pourtant avec les droits de son compte tant qu'il n'est pas **révoqué** (il n'expire pas) : révoquez-le dans *Réglages → Mon compte*.
+
+### Le journal est-il « infalsifiable » ?
+Non, et Corvus ne le prétend plus : il est **à chaînage cryptographique** — toute modification est *détectable*. Un attaquant root sur le serveur peut le réécrire entièrement ; **notez l'empreinte de tête ailleurs** (`sudo corvus journal-head`).
+
+### Que se passe-t-il si je lance Corvus sans passphrase maître ?
+Il fonctionne, mais les secrets de vos hôtes sont chiffrés avec une clé stockée à côté de la base : copier le dossier suffit à les lire. Corvus vous avertit (installation, bandeau, réglages). [Sécurité](Securite).
+
 ### Comment mettre à jour ?
 [Mise à jour et désinstallation](Mise-a-jour-et-desinstallation). Vos données sont conservées.
 

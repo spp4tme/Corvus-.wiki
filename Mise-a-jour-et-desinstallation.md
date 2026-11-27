@@ -38,7 +38,7 @@ Le script d'installation de l'agent télécharge **la version qui correspond à 
 commande de l'écran *Agents* avec un nouveau jeton, ou remplacez le binaire à la main :
 
 ```bash
-V=1.0.1; A=$(uname -m)
+V=1.1.0; A=$(uname -m)
 curl -fLO https://github.com/spp4tme/Corvus-/releases/download/v$V/corvus-agent-$V-linux-$A
 curl -fLO https://github.com/spp4tme/Corvus-/releases/download/v$V/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
@@ -46,7 +46,7 @@ sudo install -m 755 corvus-agent-$V-linux-$A /usr/local/bin/corvus-agent.new && 
 sudo systemctl restart corvus-agent
 ```
 
-Le protocole de l'agent reste compatible entre les versions 0.2.x et 1.0.x. L'agent garde un tampon local : rien n'est perdu pendant le
+Le protocole de l'agent reste compatible entre les versions 0.2.x, 1.0.x et 1.1.x. **Mettez l'agent à jour avec Corvus** : la 1.1.0 embarque un SQLite corrigé (RUSTSEC-2026-0459). L'agent garde un tampon local : rien n'est perdu pendant le
 redémarrage.
 
 ## Désinstaller

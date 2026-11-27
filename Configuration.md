@@ -34,6 +34,9 @@ puis `sudo corvus restart`. Avec Docker, utilisez `-e` ou `docker-compose.yml`.
 | `CORVUS_WEB_PROXY` | `1` | Active le proxy web |
 | `CORVUS_PROXY_ALLOW_PRIVATE` | `0` | Autorise le proxy vers les réseaux privés (LAN) |
 | `CORVUS_VAPID_SUBJECT` | `mailto:corvus@example.com` | Contact VAPID des notifications push (Apple refuse en 403 un contact en `localhost` ; mettez le vôtre si vous voulez) |
+| `COPY_MAX_MB` | `2048` | Taille totale maximale d'une [copie d'hôte à hôte](Copie-d-hote-a-hote) |
+| `COPY_MAX_FILES` | `5000` | Nombre maximal de fichiers dans un dossier copié |
+| `COPY_MAX_MBPS` | `0` | Débit maximal d'une copie en Mo/s (0 = illimité) |
 | `TAILSCALE_BIN` | `tailscale` | Chemin du CLI Tailscale |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 

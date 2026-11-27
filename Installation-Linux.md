@@ -26,6 +26,18 @@ Vous pouvez aussi partir de l'archive d'une [release](Releases-et-paquets) : `ta
 
 Corvus n'écoute qu'en **127.0.0.1:7680** : rien n'est exposé sur le réseau tant que vous ne le décidez pas.
 
+### Passphrase maître : avertissement bloquant
+
+Sans `CORVUS_MASTER_PASSPHRASE`, les mots de passe et clés SSH de vos hôtes sont chiffrés avec une clé stockée **à côté de la base** : copier le dossier de
+données suffit à les lire. Le script ne laisse donc pas passer cela en silence :
+
+- **avec un terminal** : il propose de définir la passphrase (12 caractères au moins, sans `"` `'` `\`), ou exige de taper « **je comprends** » pour continuer sans ;
+- **sans terminal** (`curl | sudo sh`, automatisation) : la **première installation s'arrête**, sauf si vous passez `--accept-no-passphrase` ; une mise à jour
+  d'une installation existante continue en affichant l'avertissement.
+
+Gardez la passphrase dans un gestionnaire de mots de passe : sans elle, les secrets sont perdus. Après coup : ajoutez `CORVUS_MASTER_PASSPHRASE="…"` dans
+`/etc/corvus/corvus.env` puis `sudo corvus restart` (migration automatique). Tant qu'elle manque, un **bandeau** s'affiche aux administrateurs.
+
 ## Accéder à Corvus
 
 | Méthode | Commande | Quand l'utiliser |
@@ -40,6 +52,7 @@ Détails : [Tailscale et PWA](Tailscale-et-PWA).
 ```bash
 sudo corvus token            # afficher le token d'accès
 sudo corvus rotate-token     # nouveau token, re-chiffrement des secrets, sessions révoquées
+sudo corvus journal-head     # empreinte de tête du journal d'audit : à noter AILLEURS que sur ce serveur
 sudo corvus status           # état du service
 sudo corvus logs 200         # 200 dernières lignes du journal
 sudo corvus restart
@@ -58,6 +71,7 @@ sudo nano /etc/corvus/corvus.env && sudo corvus restart    # configuration
 
 ```bash
 sudo ./deploy/install-linux.sh --no-service        # copie + dépendances, sans systemd
+sudo ./deploy/install-linux.sh --accept-no-passphrase   # installer sans passphrase maître, sans question (déconseillé)
 sudo NODE_MAJOR=22 ./deploy/install-linux.sh       # version de Node.js installée si absente
 sudo ./deploy/install-linux.sh --uninstall         # retire service et code, garde les données
 sudo ./deploy/install-linux.sh --uninstall --purge # … et supprime aussi les données

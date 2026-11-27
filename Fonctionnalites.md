@@ -15,11 +15,11 @@ flowchart LR
 | **Hôtes** | Ajout, modification, suppression ; alias, icône, groupes, épingles ; **état en continu** (« en ligne · 23 ms » / « injoignable depuis 12 min », sonde TCP de fond, alerte après 5 min) ; auth par mot de passe, clé privée (+ passphrase) ou agent SSH ; bouton **Tester la connexion** ; import depuis `tailscale status --json`. |
 | **Terminal** | Onglets multiples (xterm.js), thèmes, taille de police, redimensionnement du PTY, **barre de touches mobile**, clavier externe, **OSC 52** (copie vers le presse-papiers), **reconnexion WebSocket automatique** (reprise à l'octet près), **mode tmux** pour survivre aux coupures, **défilement de l'historique au doigt**. Voir [Terminal sur mobile](Terminal-sur-mobile). |
 | **Claude Code** | Onglet **Claude** : lance `claude` dans une session tmux dédiée, liste des sessions actives. Voir [Claude Code](Claude-Code). |
-| **Fichiers** | Navigation SFTP, envoi (progression, glisser-déposer), téléchargement, nouveau dossier, renommer / déplacer, supprimer, **éditeur texte** (≤ 2 Mo, détection de conflit), aperçu d'images. |
+| **Fichiers** | Navigation SFTP, envoi (progression, glisser-déposer), téléchargement, nouveau dossier, renommer / déplacer, supprimer, **éditeur texte** (≤ 2 Mo, détection de conflit), aperçu d'images, **copie d'un hôte à l'autre** (1.1 : [détails](Copie-d-hote-a-hote)). |
 | **Git** | Statut, branches (checkout, suivi, création), historique, diff, stage / unstage, commit, `pull --ff-only`, push, fetch, découverte des dépôts. |
 | **Supervision** | CPU (global et **par cœur**), RAM, swap, disques, **E/S disque** (débit, IOPS), réseau, **TCP**, uptime, charge, température (Pi), graphiques temps réel (3 s), **historique stocké** (1 h, 24 h, 7 jours, 1 an), processus (kill), **Docker** (liste, start / stop / restart, logs). |
-| **Journal** | Journal d'audit **infalsifiable** (chaîné par SHA-256, vérifiable). |
-| **Enregistrements** | Chaque session de terminal est enregistrée et se relit comme une vidéo. Voir [Enregistrements et partage](Enregistrements-et-partage). |
+| **Journal** | Journal d'audit à **chaînage cryptographique** (SHA-256 : toute modification est détectable ; voir [Sécurité](Securite)). |
+| **Enregistrements** | Chaque session de terminal est enregistrée et se relit comme une vidéo ; **recherche plein texte** dans une ou toutes les sessions et **export `.cast`** (1.1). Voir [Enregistrements](Enregistrements-et-partage). |
 | **Partage en direct** | Ouvrir un terminal à un autre compte en spectateur ou co-pilote. |
 | **Commandes** | **Snippets**, **exécution sur plusieurs hôtes**, **routines** détectées dans l'historique. |
 | **Barre de commande** | Suggestions **sans IA**, **analyse des commandes risquées**, mode **annulable**. Voir [Barre de commande](Barre-de-commande). |
@@ -30,8 +30,10 @@ flowchart LR
 | **Prévisualiser** *(agent root)* | Une commande risquée s'exécute dans un bac à sable sans réseau. [Détails](Previsualiser). |
 | **Radiographie** *(agent)* | Processus, lignée, connexions ; geler, dégeler, arrêter. **Empreinte du normal**. [Détails](Radiographie-et-empreinte). |
 | **Anti-ransomware** *(agent)* | Fichiers pièges, rafales de fichiers chiffrés, isolement réseau. [Détails](Anti-ransomware). |
+| **Comparer** *(1.1)* | Un fichier de configuration lu sur 2 à 5 hôtes, différences côte à côte, valeurs sensibles masquées. [Détails](Comparer). |
+| **Partager vers Corvus** *(1.1)* | Envoyer une photo ou un fichier depuis le menu Partager (Android, ordinateur) ; iPhone : [Raccourci Apple](Raccourci-iPhone). [Détails](Partager-vers-Corvus). |
 | **Services web** | Ouvre une interface web privée du tailnet via un proxy isolé. |
-| **Notifications** | Push quand une commande longue se termine. Voir [Notifications](Notifications). |
+| **Notifications** | Push quand une commande longue se termine ou qu'une alerte survient, avec les boutons **Ouvrir**, **Acquitter** et **Isoler…** (1.1). Voir [Notifications](Notifications). |
 | **Dictée vocale** | Dictée, commandes parlées et symboles (Web Speech API). |
 
 Interface **mobile d'abord** : thème sombre, cibles tactiles ≥ 44 px, zones sûres iOS, clavier virtuel qui ne masque pas le terminal.

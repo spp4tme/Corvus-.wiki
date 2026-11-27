@@ -37,6 +37,27 @@ voit les programmes lancés en moins de 2 s ; une écriture déclenche aussitôt
 - Fichiers **> 512 Ko** : suivis sans contenu, **non restaurables**.
 - **Isolement réseau** : dépend du marquage `0x80000` de `tailscaled` ; testez d'abord sur un hôte non critique, avec un accès console.
 
+## Nouveautés 1.1
+
+- **Partager vers Corvus** : **iPhone / iPad non pris en charge** (Safari ne permet pas à une application web de recevoir un partage) : utilisez le [Raccourci iPhone](Raccourci-iPhone).
+  Sur Android et ordinateur, la fonction est testée par des tests automatiques mais **n'a pas été essayée sur un vrai téléphone** ; en particulier, le refus des dépôts venus d'un
+  autre site s'appuie sur l'en-tête `Sec-Fetch-Site`, dont la valeur pour le menu Partager n'a pas été observée.
+- **Boutons des notifications** : seule la logique est testée ; l'affichage n'a pas été vérifié sur un vrai appareil (iOS les ignore).
+- **Copie d'hôte à hôte** : testée contre le faux serveur SFTP ; les droits d'origine (`chmod`) ne sont donc pas vérifiés, ni le comportement contre un vrai OpenSSH.
+- **Comparer** : 512 Ko et 20 000 lignes par fichier ; texte UTF-8 seulement.
+- **Recherche dans les replays** : texte cherché tel quel (pas d'expression régulière) ; sur de très longues sessions ou beaucoup de sessions, la recherche s'arrête à son budget de temps et demande d'affiner.
+
+## Sécurité : ce qui reste ouvert
+
+Détails dans l'[audit 1.1.0](https://github.com/spp4tme/Corvus-/blob/main/docs/audit-1.1.0.md) :
+
+- un **lecteur** lit tout ce que le compte SSH de l'hôte peut lire (fichiers, processus, journaux Docker, git) ;
+- les **jetons d'API** n'expirent pas et n'ont pas de portée (ils ne peuvent plus se reproduire) : révoquez-les ;
+- dix échecs de connexion avec un nom de compte le **bloquent 15 minutes** pour tout le monde ;
+- la restauration d'une **sauvegarde** n'est pas bornée en taille (administrateur seulement, sauvegarde chiffrée) ;
+- `GET /api/auth/status` indique la version de Corvus sans authentification ;
+- le **proxy web** n'authentifie pas les certificats des services du tailnet (le transport reste protégé par WireGuard).
+
 ## Usage
 
 - **Certificats SSH de courte durée** : reportés. La bibliothèque `ssh2` (1.17) ne sait pas s'authentifier par certificat OpenSSH.
