@@ -42,6 +42,27 @@ npm ci && npm start
 Pour un démarrage automatique, créez un agent `launchd` (`~/Library/LaunchAgents/corvus.plist`) qui lance
 `node /chemin/vers/corvus/server/index.js` avec `RunAtLoad` et `KeepAlive`.
 
+## L'agent sur Windows et macOS (facultatif, lecture seule)
+
+Corvus peut superviser un hôte Windows ou macOS **par SSH seulement** (rien à installer), ou avec l'**agent** Rust, qui s'y connecte *vers* Corvus (aucun port ouvert). Hors Linux, l'agent **ne fait que lire** : métriques (`cpu`, `mem`, `swap`, `df:<disque>`, `uptime`, `net:rx`/`net:tx`), liste des processus ([Radiographie](Radiographie-et-empreinte)) et évènements de fichiers. Il n'y a ni restauration, ni gel de processus, ni isolement réseau, ni prévisualisation, ni anti-ransomware, ni écrivain exact (fanotify) : l'interface **grise ces fonctions en expliquant pourquoi**, et le serveur répond `409` au lieu d'envoyer l'action.
+
+> **Ce qui a été observé, et ce qui ne l'a pas été.** La CI GitHub compile l'agent et exécute ses tests sur Windows et sur deux macOS (Apple Silicon et Intel). Le **vrai binaire Windows** a été essayé contre un vrai serveur Corvus sur un Windows 11 : enrôlement, connexion authentifiée, métriques, liste des processus, évènement de fichier, ACL réelle de l'identité. **Pas observé** : le service Windows (`run --service`), `install.ps1` de bout en bout, et **tout** sur un Mac réel.
+
+### Windows (x64)
+
+Écran **Agents → Installer un agent → Windows** : Corvus affiche une commande à coller dans PowerShell **ouvert en administrateur** (le script est téléchargé puis exécuté, jamais passé à `Invoke-Expression`) :
+
+```powershell
+Invoke-WebRequest https://<corvus>/api/agent/install.ps1 -OutFile install.ps1; .\install.ps1 -Server https://<corvus> -Token <jeton>
+```
+
+Lisez le script avant (`install.ps1`), ou essayez `-DryRun`. Il vérifie le SHA-256 du binaire **avant** de l'exécuter, l'installe dans `C:\Program Files\Corvus Agent` (refusé si un non-administrateur peut y écrire), crée l'identité dans `C:\ProgramData\CorvusAgent` avec une ACL **sans héritage** (SYSTEM, Administrateurs et le compte du service), puis crée le service **CorvusAgent** (compte virtuel `NT SERVICE\CorvusAgent`, redémarrage automatique). `-Uninstall` retire le service ; `-RemoveData` efface aussi l'identité (révoquez ensuite l'agent dans Corvus).
+
+### macOS (Apple Silicon et Intel) — expérimental
+
+Même écran, choix **macOS** : `curl -fsSL https://<corvus>/api/agent/install.sh | sudo sh -s -- --server … --token …`. Le script installe le binaire et l'identité dans `/Library/Application Support/CorvusAgent` (propriété de root : **jamais `/usr/local/bin`**, que l'utilisateur possède souvent avec Homebrew), puis un LaunchDaemon `com.corvus.agent`. Journal : `/var/log/corvus-agent.log`. Retrait : `sudo launchctl bootout system/com.corvus.agent`, puis supprimer le plist et le dossier.
+Le binaire n'est **pas signé** (le script retire l'attribut de quarantaine). **Expérimental** : jamais essayé sur un Mac réel.
+
 ## PC Linux
 
 Utilisez le [script Linux](Installation-Linux), ou `npm ci && npm start` pour un essai sans service.

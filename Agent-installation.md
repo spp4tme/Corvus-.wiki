@@ -28,6 +28,10 @@ Le script (lisible à l'adresse `/api/agent/install.sh`, **sans aucun secret** :
 
 Le script refuse de s'exécuter sans être root et refuse un numéro de version mal formé.
 
+## Windows et macOS
+
+L'agent existe aussi pour **Windows (x64)** et **macOS** (expérimental), en **lecture seule** : voir [Installation sur Windows et macOS](Installation-Windows-et-macOS). Le même écran **Installer un agent** propose la commande de chaque système ; `--full` n'existe que sous Linux (le script macOS le refuse). Binaires publiés : `corvus-agent-<v>-windows-x86_64.exe`, `-macos-aarch64`, `-macos-x86_64`, tous dans `SHA256SUMS`.
+
 ## Installation manuelle (sans le script)
 
 ```bash

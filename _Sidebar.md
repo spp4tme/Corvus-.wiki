@@ -28,6 +28,9 @@
 - [Partager vers Corvus](Partager-vers-Corvus)
 - [Raccourci iPhone](Raccourci-iPhone)
 
+**Nouveau en 1.2**
+- [Agent Windows et macOS](Installation-Windows-et-macOS)
+
 **L'agent**
 - [Vue d'ensemble](Agent-vue-d-ensemble)
 - [Installation](Agent-installation)

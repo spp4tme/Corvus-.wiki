@@ -15,9 +15,11 @@ Il débloque les fonctions de défense :
 | [Anti-ransomware](Anti-ransomware) | Fichiers pièges, détection de chiffrement en rafale, réaction |
 | [Isolement réseau](Isolement-reseau) | Couper l'hôte du réseau, sauf Tailscale et Corvus |
 
+**Systèmes** : Linux (toutes les fonctions), **Windows** et **macOS** (lecture seule : métriques, processus, fichiers ; macOS expérimental). Voir [Installation sur Windows et macOS](Installation-Windows-et-macOS).
+
 ## Sécurité de l'agent
 
-- La **clé privée ne quitte jamais l'hôte** (paire Ed25519 générée à l'enrôlement, fichier en mode 0600).
+- La **clé privée ne quitte jamais l'hôte** (paire Ed25519 générée à l'enrôlement, fichier en mode 0600, ou ACL restrictive sans héritage sous Windows ; le fichier est protégé **avant** d'y écrire la clé).
 - L'authentification est **mutuelle** : l'agent vérifie que c'est bien **votre** Corvus qui répond, un faux serveur ne peut pas se faire
   passer pour lui.
 - Corvus ne peut lui envoyer **aucune commande shell** : seulement des **actions nommées**, validées une à une côté agent.

@@ -10,6 +10,8 @@ installer en connaissance de cause.
 | Prévisualiser | root + `--allow-preview` | `corvus-agent-preview.conf` |
 | Prévisualiser, restaurer, geler / arrêter un processus, isoler le réseau, fanotify | root + capacités (`CAP_SYS_ADMIN`, `CAP_KILL`, `CAP_NET_ADMIN`…) | **`corvus-agent-full.conf`** |
 
+> **Windows et macOS** : l'agent n'y a que des actions de **lecture** (`xray.live`) ; les droits ci-dessous sont propres à Linux. Sous macOS le LaunchDaemon tourne en root (pour lire `/private/etc`), sous Windows le service tourne sous un compte virtuel sans privilège.
+
 ## Installer les droits complets
 
 Avec le script d'installation : option `--full` ([Installation de l'agent](Agent-installation)). À la main :

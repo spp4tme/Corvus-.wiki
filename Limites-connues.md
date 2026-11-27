@@ -20,6 +20,11 @@ push sur un iPhone, démonstration du faux ransomware avec restauration complèt
 | Image Docker | Contenu vérifié dans un chroot ; pas de vrai `docker run` (volume `/data`, `HEALTHCHECK`) |
 | Installation systemd complète | Pas sur machine vierge ni sous Fedora, Arch, openSUSE |
 | `deploy/windows/install-windows.ps1` | Jamais lancé sur Windows |
+| Agent Windows : service et `install.ps1` | Le binaire a tourné pour de vrai (hors service) ; le **service Windows** (`run --service`, droits d'administrateur) et `install.ps1` de bout en bout n'ont **jamais été exécutés** |
+| Agent macOS | **Jamais essayé sur un Mac réel** (binaire, `install.sh`, LaunchDaemon) : compilé et testé par la CI sur des runners GitHub seulement. Non signé |
+| Hôtes Windows par SSH | Testé contre une **simulation** de `cmd.exe`, pas contre un vrai OpenSSH Server pour Windows (terminal ConPTY, SFTP, chemins `/C:/…`) |
+| Hors Linux | Pas d'écrivain exact (fanotify), ports, services, restauration, gel/arrêt de processus, isolement réseau, prévisualisation, anti-ransomware |
+| Limiteur de débit | Plafonds (1200/min par compte, 2400/min par IP, 10/min sauvegardes) non mesurés sous un usage réel intensif ; WebSockets non soumis |
 | SSD externe | Un vrai disque externe n'a pas été essayé |
 | Migration depuis la 0.1 | Non essayée sur une vraie installation |
 | Isolement réseau | Liaison **relayée (DERP)**, **hôte distant**, et levée automatique avec la **durée par défaut (15 min)** depuis l'interface |
