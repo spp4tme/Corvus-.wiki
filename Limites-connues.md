@@ -1,0 +1,63 @@
+# Limites connues
+
+Corvus dit ce qu'il n'a **pas** validé. Le détail daté est dans [`docs/suite-pi.md`](https://github.com/spp4tme/Corvus-/blob/main/docs/suite-pi.md).
+
+## Validation
+
+**Automatique** : plus de 170 tests Node (unitaires, bout en bout face à un sshd de test en pur JS, comptes, passkeys, interface avec un
+vrai navigateur) et 33 tests Rust, exécutés par la CI sur Linux **x86_64 et ARM64**, plus un job contre un **vrai OpenSSH**.
+
+**Sur un Raspberry Pi réel** (Ubuntu 24.04, Node 24) : suite complète, onglet Admin avec règle sudoers, sauvegarde / restauration /
+redémarrage, agent sous systemd (enrôlement, `wss://` via Tailscale Serve, coupure et reconnexion sans doublon), passkey et notification
+push sur un iPhone, démonstration du faux ransomware avec restauration complète, **fanotify** (écrivain exact, programmes de moins de
+2 s), **isolement réseau** (API, bouton de l'interface, levée automatique).
+
+**Pas encore éprouvé** :
+
+| Sujet | Précision |
+|---|---|
+| Installation en une commande de l'agent | Vérifiée par tests et en `--dry-run` ; pas encore exécutée en root sur une machine vierge |
+| Image Docker | Contenu vérifié dans un chroot ; pas de vrai `docker run` (volume `/data`, `HEALTHCHECK`) |
+| Installation systemd complète | Pas sur machine vierge ni sous Fedora, Arch, openSUSE |
+| `deploy/windows/install-windows.ps1` | Jamais lancé sur Windows |
+| SSD externe | Un vrai disque externe n'a pas été essayé |
+| Migration depuis la 0.1 | Non essayée sur une vraie installation |
+| Isolement réseau | Liaison **relayée (DERP)**, **hôte distant**, et levée automatique avec la **durée par défaut (15 min)** depuis l'interface |
+
+## L'agent : fanotify, pas eBPF
+
+Avec les droits complets (`CAP_SYS_ADMIN`), l'agent utilise **fanotify** : il nomme l'écrivain exact d'un fichier (même mort depuis) et
+voit les programmes lancés en moins de 2 s ; une écriture déclenche aussitôt un balayage. Sans ces droits, il retombe sur le balayage
+(3 à 10 s) et la lecture de `/proc` toutes les 2 s : un programme de moins de 2 s n'est pas vu, l'écrivain est une estimation.
+
+- **eBPF** n'est pas utilisé : il exigerait Rust nightly et `bpf-linker`.
+- À l'`exec`, on connaît le programme mais **pas encore ses arguments**.
+- Le connecteur de processus du noyau (netlink) n'est pas disponible sur le noyau du Raspberry Pi de test (`CONFIG_PROC_EVENTS` absent) :
+  c'est `FAN_OPEN_EXEC` qui est utilisé.
+- Fichiers **> 512 Ko** : suivis sans contenu, **non restaurables**.
+- **Isolement réseau** : dépend du marquage `0x80000` de `tailscaled` ; testez d'abord sur un hôte non critique, avec un accès console.
+
+## Usage
+
+- **Certificats SSH de courte durée** : reportés. La bibliothèque `ssh2` (1.17) ne sait pas s'authentifier par certificat OpenSSH.
+- **Passkeys** : exigent HTTPS sur un nom de domaine (`https://<machine>.<tailnet>.ts.net`) ou `localhost` ; l'attestation (modèle
+  d'authentificateur) n'est pas vérifiée.
+- **QR code TOTP** : il n'y en a pas (aucune dépendance ajoutée) : lien `otpauth://` ou saisie manuelle de la clé.
+- **Terminaux** : ils survivent aux coupures du navigateur, mais pas à un redémarrage de Corvus ni à une coupure SSH. Seul **tmux**
+  permet de retrouver la session dans ces cas.
+- **SSH** : pas de rebond (ProxyJump), pas de redirection de ports, pas de 2FA / TOTP côté hôte (keyboard-interactive ne répond qu'avec le
+  mot de passe). L'authentification « agent » exige `SSH_AUTH_SOCK` dans l'environnement du service.
+- **Supervision** : suppose un hôte **Linux** (`/proc`) ; macOS et BSD sont partiels. Pas de `docker stats` ; les logs Docker se
+  rafraîchissent à la demande.
+- **Éditeur** : simple zone de texte, 2 Mo maximum, **UTF-8 uniquement**, pas de coloration syntaxique.
+- **Proxy web** : servi sous un chemin préfixé, dans un bac à sable sans cookies. Les applications qui exigent une connexion par cookie ou
+  des chemins absolus s'affichent mal ; ouvrez-les alors directement via `http://machine:port` sur le tailnet.
+- **Import Tailscale** et **origine MagicDNS automatique** : exigent le CLI `tailscale` sur la machine Corvus (absent de l'image Docker).
+- **Sans HTTPS** : le presse-papiers (coller, OSC 52) passe par une boîte de saisie, pas de push, pas d'installation PWA sur iOS.
+- **Dictée vocale** : Chrome, Edge et Safari seulement (pas Firefox) ; la reconnaissance peut passer par les serveurs du navigateur.
+- **CSP** : `style-src 'unsafe-inline'` est nécessaire pour xterm.js (les scripts restent stricts).
+- **Claude Code** : testé contre un **faux** `tmux` et un **faux** `claude` ; l'enchaînement réel est à essayer sur un hôte. Une session Claude
+  est une session tmux : un `claude` qui se termine ferme la session.
+- **Host keys** : en TOFU, la toute première connexion fait confiance à la clé présentée.
+- **Annulation de commande** : ne couvre que les fichiers déductibles des arguments (voir [Barre de commande](Barre-de-commande)).
+- **Prévisualisation** : réseau, bases de données, services et processus ne sont pas simulés (voir [Prévisualiser](Previsualiser)).
