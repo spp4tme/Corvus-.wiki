@@ -34,7 +34,7 @@ Sans script : `npm ci` puis `npm start`, ou
 >
 > Le script a été essayé pour de vrai sur un Windows 11 le 2026-11-28 (installation, tâche planifiée, désinstallation) ; pas encore après un redémarrage de Windows : voir [Limites connues](Limites-connues).
 
-> **Vous avez déjà Corvus sur un Raspberry Pi ou un serveur ?** Inutile d'installer un second Corvus sur le PC : installez-y seulement l'**agent** (voir plus bas) et ajoutez le PC comme hôte.
+> **Vous avez déjà Corvus sur un Raspberry Pi ou un serveur ?** Inutile d'installer un second Corvus sur le PC : installez-y seulement l'**agent** (voir plus bas) et ajoutez le PC comme hôte **« agent seul »** (méthode d'authentification « Aucune » : ni utilisateur, ni mot de passe, voir [Agent : installation](Agent-installation#hôte-agent-seul-sans-ssh)).
 
 ## macOS
 

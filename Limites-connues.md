@@ -21,6 +21,7 @@ push sur un iPhone, démonstration du faux ransomware avec restauration complèt
 | Installation systemd complète | Pas sur machine vierge ni sous Fedora, Arch, openSUSE |
 | `deploy/windows/install-windows.ps1` | Essayé sur un Windows 11 (2026-11-28) après correction de trois défauts (serveur qui mourait, port 7680 pris par Windows, `-Uninstall` incomplet) ; pas essayé après un redémarrage de Windows |
 | Agent Windows : service et `install.ps1` | **Essayés pour de vrai** le 2026-11-28 sur un Windows 11 (installation, service sous `NT SERVICE\CorvusAgent`, agent en ligne, redémarrage après crash, désinstallation), contre un serveur local en HTTP. Pas essayés via Tailscale / HTTPS, ni sur un second PC |
+| Hôte « agent seul » | Testé avec le **vrai binaire de l'agent** (Windows : enrôlement, en ligne, métriques, Radiographie), un faux port SSH et un vrai navigateur ; pas essayé avec l'agent sur Linux ou macOS réels ni via Tailscale / HTTPS |
 | Agent macOS | **Jamais essayé sur un Mac réel** (binaire, `install.sh`, LaunchDaemon) : compilé et testé par la CI sur des runners GitHub seulement. Non signé |
 | Hôtes Windows par SSH | **Essayés contre un vrai OpenSSH pour Windows** (Win32-OpenSSH, clé, 2026-11-28) : détection, refus POSIX, SFTP, chemins `/C:/…`, terminal ConPTY. Pas essayés avec le service `sshd` fourni par Windows ni avec un mot de passe |
 | Hors Linux | Pas d'écrivain exact (fanotify), ports, services, restauration, gel/arrêt de processus, isolement réseau, prévisualisation, anti-ransomware |

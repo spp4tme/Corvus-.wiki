@@ -62,6 +62,10 @@ Il laisse passer Tailscale et le serveur Corvus, mais testez sur un hôte non cr
 ### Windows ou macOS, est-ce pris en charge ?
 Pour **héberger** Corvus, oui (script Windows, `npm start` sur macOS ; le script Windows n'a pas encore été éprouvé). Les **hôtes** supervisés par SSH peuvent être Windows (OpenSSH Server ; fonctions POSIX désactivées ; terminal et SFTP essayés contre un vrai OpenSSH pour Windows). L'**agent** existe pour Linux (complet), **Windows** et **macOS** (lecture seule ; macOS expérimental, jamais essayé sur un Mac réel) : [Installation sur Windows et macOS](Installation-Windows-et-macOS).
 
+### Puis-je suivre un PC sans l'ouvrir en SSH, sans utilisateur ni mot de passe ?
+Oui : ajoutez-le comme hôte **« agent seul »** (méthode d'authentification « Aucune ») et installez-y l'agent. Pas de terminal ni de fichiers dans ce cas, seulement ce que fait l'agent :
+[Agent : installation](Agent-installation).
+
 ### Puis-je envoyer une photo de mon iPhone vers un hôte ?
 Oui, avec un **Raccourci Apple** qui appelle l'API avec un jeton personnel : [Raccourci iPhone](Raccourci-iPhone). Safari ne permet pas à Corvus d'apparaître dans le menu Partager ; sur Android et ordinateur, c'est possible : [Partager vers Corvus](Partager-vers-Corvus).
 

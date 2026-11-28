@@ -96,6 +96,14 @@ session, seuls les services de push des navigateurs sont contactés.
 Authentification mutuelle Ed25519, aucune commande shell, actions nommées validées, droits opt-in, secrets jamais copiés :
 [L'agent : vue d'ensemble](Agent-vue-d-ensemble) et [Protocole](Agent-protocole).
 
+## Hôte « agent seul » (1.2.5)
+
+- Aucune connexion SSH n'est construite pour un tel hôte : la garde est dans `connectConfig` (point de passage unique), donc test, terminal, SFTP, supervision, Git, Docker et copie répondent `409 AGENT_ONLY`.
+  Vérifié par un faux « port SSH » qui compte les connexions : zéro.
+- **Aucun secret** accepté ni stocké pour cette méthode. Passer un hôte existant en « agent seul » **efface** ses secrets : irréversible, donc `confirm: true` côté serveur et confirmation dans l'interface.
+- Création et changement de méthode réservés à l'**administrateur** ; un opérateur ou un lecteur est refusé, quelle que soit la casse ou le « / » final.
+- La sonde de disponibilité ignore ces hôtes (pas d'adresse à sonder, jamais de fausse alerte « injoignable »).
+
 ## Agent Windows et macOS (1.2)
 
 - **Le serveur ne se fie pas à la plateforme annoncée** : elle sert à l'affichage ; aucun droit n'en dépend, et les capacités qui n'existent pas hors Linux sont refusées côté serveur (`409`).

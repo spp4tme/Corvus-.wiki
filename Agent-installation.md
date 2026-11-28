@@ -28,6 +28,17 @@ Le script (lisible à l'adresse `/api/agent/install.sh`, **sans aucun secret** :
 
 Le script refuse de s'exécuter sans être root et refuse un numéro de version mal formé.
 
+## Hôte « agent seul » (sans SSH)
+
+Dans **Hôtes → Ajouter**, choisissez la méthode d'authentification **« Aucune (agent seul) »** : seul l'**alias** est obligatoire (l'adresse est facultative), **sans utilisateur, mot de passe ni clé**.
+Puis **Agents → Installer un agent** : l'hôte est proposé, et l'agent s'y enrôle comme d'habitude. Utile pour un PC Windows ou un Mac que vous ne voulez pas ouvrir en SSH.
+
+- **Ce qui marche** : tout ce que fait l'agent (métriques, processus, fichiers surveillés, Rembobiner, Radiographie).
+- **Ce qui est désactivé** : terminal, fichiers, Git, Docker, supervision par SSH, copie d'hôte à hôte (le serveur répond `409 AGENT_ONLY`, **aucune connexion SSH n'est tentée**). Ces écrans ne proposent pas l'hôte.
+- **Aucun secret SSH** n'est enregistré. Passer un hôte existant en « agent seul » **efface** son mot de passe ou sa clé : l'interface demande une confirmation, et le serveur l'exige (`confirm: true`).
+- Pour lui donner un accès SSH plus tard : modifiez l'hôte, choisissez une autre méthode et renseignez adresse, utilisateur et secret.
+- Création et changement de méthode : **administrateur** seulement.
+
 ## Windows et macOS
 
 L'agent existe aussi pour **Windows (x64)** et **macOS** (expérimental), en **lecture seule** : voir [Installation sur Windows et macOS](Installation-Windows-et-macOS). Le même écran **Installer un agent** propose la commande de chaque système ; `--full` n'existe que sous Linux (le script macOS le refuse). Binaires publiés : `corvus-agent-<v>-windows-x86_64.exe`, `-macos-aarch64`, `-macos-x86_64`, tous dans `SHA256SUMS`.
