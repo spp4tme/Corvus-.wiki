@@ -29,7 +29,12 @@ Options :
 Sans script : `npm ci` puis `npm start`, ou
 `powershell -ExecutionPolicy Bypass -File deploy\windows\start-corvus.ps1`.
 
-> Le script Windows n'a pas encore été éprouvé sur une vraie machine : voir [Limites connues](Limites-connues).
+> **Port 7680** : sur Windows 10/11 il est souvent déjà pris par Windows lui-même (optimisation de distribution de Windows Update, `svchost`). Le script le détecte, le dit et prend le
+> port suivant libre (ex. 7681) ; avec `-Port N` explicite et occupé, il refuse au lieu de changer de port. L'adresse affichée à la fin est la bonne.
+>
+> Le script a été essayé pour de vrai sur un Windows 11 le 2026-11-28 (installation, tâche planifiée, désinstallation) ; pas encore après un redémarrage de Windows : voir [Limites connues](Limites-connues).
+
+> **Vous avez déjà Corvus sur un Raspberry Pi ou un serveur ?** Inutile d'installer un second Corvus sur le PC : installez-y seulement l'**agent** (voir plus bas) et ajoutez le PC comme hôte.
 
 ## macOS
 
