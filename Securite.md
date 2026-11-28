@@ -102,7 +102,8 @@ Authentification mutuelle Ed25519, aucune commande shell, actions nommées valid
 - **Identité** : ACL Windows sans héritage (SYSTEM, Administrateurs, propriétaire ; le compte du service est ajouté en lecture seule par `install.ps1`), 0600 sous macOS ; le fichier est protégé **avant** d'y écrire la clé privée (fenêtre corrigée en 1.2, gravité faible).
 - **Installation** : SHA-256 vérifié avant toute exécution ; dossier d'installation refusé s'il est modifiable par un non-administrateur (Windows) ; dossier de root et non `/usr/local/bin` (macOS).
 - **Chemins** : les dossiers surveillés refusent UNC, `\\?\`, flux `:`, noms réservés (`CON`, `NUL`…), points finals, `..`.
-- *Non vérifié* : le comportement des ACL avec un **vrai** compte `NT SERVICE\CorvusAgent` (service jamais lancé), et tout sur un Mac réel. Voir [Limites connues](Limites-connues).
+- *Vérifié* (2026-11-28, un PC Windows 11) : le compte virtuel `NT SERVICE\CorvusAgent` lit `identity.json` ; l'ACL nomme aussi le compte de l'administrateur qui a enrôlé l'agent.
+- *Non vérifié* : tout sur un Mac réel. Voir [Limites connues](Limites-connues).
 
 ## Nouveautés 1.1 : surface d'attaque
 
