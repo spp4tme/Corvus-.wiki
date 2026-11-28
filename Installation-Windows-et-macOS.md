@@ -68,6 +68,23 @@ Lisez le script avant (`install.ps1`), ou essayez `-DryRun`. Il vérifie le SHA-
 Même écran, choix **macOS** : `curl -fsSL https://<corvus>/api/agent/install.sh | sudo sh -s -- --server … --token …`. Le script installe le binaire et l'identité dans `/Library/Application Support/CorvusAgent` (propriété de root : **jamais `/usr/local/bin`**, que l'utilisateur possède souvent avec Homebrew), puis un LaunchDaemon `com.corvus.agent`. Journal : `/var/log/corvus-agent.log`. Retrait : `sudo launchctl bootout system/com.corvus.agent`, puis supprimer le plist et le dossier.
 Le binaire n'est **pas signé** (le script retire l'attribut de quarantaine). **Expérimental** : jamais essayé sur un Mac réel.
 
+## Ajouter le terminal et les fichiers à un PC Windows (OpenSSH)
+
+L'agent donne les métriques et les processus. Pour **ouvrir un terminal** et **parcourir les fichiers** du PC, il faut un serveur SSH. Si « Fonctionnalités facultatives → OpenSSH Server » n'est pas proposé (ou échoue), installez la version de Microsoft par `winget`, dans un PowerShell **administrateur** :
+
+```powershell
+winget install --id Microsoft.OpenSSH.Preview -e
+Set-Service sshd -StartupType Automatic
+Start-Service sshd
+# Ne laissez le port 22 joignable QUE depuis votre tailnet (adresses Tailscale 100.64.0.0/10) :
+Get-NetFirewallRule -DisplayName '*ssh*' | Select DisplayName, Enabled, Profile      # regardez ce qui existe déjà
+New-NetFirewallRule -Name sshd-tailscale -DisplayName 'OpenSSH (Tailscale seulement)' -Direction Inbound -Protocol TCP -LocalPort 22 -Action Allow -RemoteAddress 100.64.0.0/10
+```
+
+Désactivez ensuite toute règle `ssh` plus large (`Disable-NetFirewallRule -DisplayName '…'`). Dans Corvus, modifiez l'hôte : adresse Tailscale du PC, **utilisateur = votre compte Windows**, mot de passe de ce compte
+(avec un compte Microsoft, c'est le mot de passe du compte, **pas** le code PIN) ou une clé. Le terminal ouvre `cmd.exe` ; les fonctions qui supposent un shell POSIX (supervision par SSH, Docker, playbooks) sont désactivées, et
+le SFTP utilise des chemins `/C:/Users/…`. *Validé avec Win32-OpenSSH 10.4 (binaires portables, clé) ; l'installation par `winget` ci-dessus n'a pas été rejouée telle quelle.*
+
 ## PC Linux
 
 Utilisez le [script Linux](Installation-Linux), ou `npm ci && npm start` pour un essai sans service.

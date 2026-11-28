@@ -34,6 +34,8 @@ Dans **Hôtes → Ajouter**, choisissez la méthode d'authentification **« Aucu
 Puis **Agents → Installer un agent** : l'hôte est proposé, et l'agent s'y enrôle comme d'habitude. Utile pour un PC Windows ou un Mac que vous ne voulez pas ouvrir en SSH.
 
 - **Ce qui marche** : tout ce que fait l'agent (métriques, processus, fichiers surveillés, Rembobiner, Radiographie).
+- **Où le voir** : **Supervision** (métriques : CPU, mémoire, disques, réseau ; rafraîchies toutes les 30 s), **Radiographie** (processus), **Rembobiner** (changements des dossiers surveillés). La carte de l'hôte a des raccourcis.
+  Il n'y a **pas** de navigateur de fichiers : « Fichiers » passe par SSH. Sous Windows, l'agent ne surveille par défaut que `C:\ProgramData\ssh` et `C:\Windows\System32\drivers\etc` : Rembobiner reste vide tant qu'un de ces fichiers ne change pas.
 - **Ce qui est désactivé** : terminal, fichiers, Git, Docker, supervision par SSH, copie d'hôte à hôte (le serveur répond `409 AGENT_ONLY`, **aucune connexion SSH n'est tentée**). Ces écrans ne proposent pas l'hôte.
 - **Aucun secret SSH** n'est enregistré. Passer un hôte existant en « agent seul » **efface** son mot de passe ou sa clé : l'interface demande une confirmation, et le serveur l'exige (`confirm: true`).
 - Pour lui donner un accès SSH plus tard : modifiez l'hôte, choisissez une autre méthode et renseignez adresse, utilisateur et secret.
