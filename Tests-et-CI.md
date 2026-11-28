@@ -56,6 +56,13 @@ Lancer le test OpenSSH réel sur sa machine :
 CORVUS_REAL_SSH=127.0.0.1:22:<utilisateur>:<mot de passe> node --test test/real-ssh.test.js
 ```
 
+Lancer le test contre un **OpenSSH pour Windows** réel (hôte Windows : détection, SFTP, terminal ConPTY) ; il est ignoré sans cette variable :
+
+```powershell
+$env:CORVUS_REAL_WIN_SSH = '127.0.0.1:2222:<utilisateur>:C:/chemin/cle-privee-sans-passphrase'
+node --test test/real-openssh-windows.test.js
+```
+
 ## Validation en conditions réelles
 
 Au-delà des tests automatiques, le projet tient un journal des essais faits sur un **Raspberry Pi réel** (Ubuntu 24.04, Node 24) :
