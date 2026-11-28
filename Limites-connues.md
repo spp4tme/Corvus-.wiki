@@ -43,6 +43,19 @@ voit les programmes lancés en moins de 2 s ; une écriture déclenche aussitôt
 - Fichiers **> 512 Ko** : suivis sans contenu, **non restaurables**.
 - **Isolement réseau** : dépend du marquage `0x80000` de `tailscaled` ; testez d'abord sur un hôte non critique, avec un accès console.
 
+## Playbooks (1.3)
+
+| Sujet | Précision |
+|---|---|
+| Exécution sur un vrai hôte | Les [playbooks](Playbooks) n'ont été exécutés que contre le **faux sshd** (un vrai `bash`), **jamais** sur un vrai OpenSSH Linux, un Raspberry Pi ou un hôte distant |
+| Webhooks | Entrant essayé en **local (HTTP)**, pas à travers Tailscale Serve / HTTPS ; sortant essayé contre un serveur HTTP de test, **pas avec n8n réel** |
+| Cron | Heure d'été / d'hiver testée avec **Paris et New York** ; pas les fuseaux à décalage de 30 minutes ni l'hémisphère sud |
+| Prévisualisation « danger » | Testée avec un **agent simulé**, pas avec un vrai agent Linux aux droits complets |
+| Masquage des secrets | Reconnaît les formes courantes (brute, quotes, JSON, URL, base64, hexadécimal) ; **une commande qui encode elle-même le secret** (rot13, découpage…) peut le contourner |
+| Webhook sortant | Les adresses sont contrôlées à la configuration et **avant chaque envoi** ; une résolution DNS qui changerait entre les deux n'est pas couverte |
+| Secrets dans un paramètre | Les **valeurs de paramètres** sont conservées dans l'historique : n'y mettez pas de secret (utilisez `{{secret.NOM}}`) |
+| Reprise | Pas de reprise après échec (volontaire) ; pas de planification des playbooks « danger » (volontaire) |
+
 ## Nouveautés 1.1
 
 - **Partager vers Corvus** : **iPhone / iPad non pris en charge** (Safari ne permet pas à une application web de recevoir un partage) : utilisez le [Raccourci iPhone](Raccourci-iPhone).

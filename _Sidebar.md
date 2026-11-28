@@ -28,6 +28,10 @@
 - [Partager vers Corvus](Partager-vers-Corvus)
 - [Raccourci iPhone](Raccourci-iPhone)
 
+**Nouveau en 1.3**
+- [Playbooks](Playbooks)
+- [Planification et déclencheurs](Planification-et-declencheurs)
+
 **Nouveau en 1.2**
 - [Agent Windows et macOS](Installation-Windows-et-macOS)
 

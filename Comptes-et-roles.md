@@ -28,6 +28,17 @@ Les droits se donnent **par hôte, par groupe, ou « tous les hôtes »**. Un dr
 accordé est **invisible** (réponse 404). Un seul contrôle d'accès (`server/lib/access.js`) décide pour toutes les routes : toute
 nouvelle route d'hôte est protégée d'office.
 
+## Playbooks (1.3)
+
+| | lecteur | opérateur | administrateur |
+|---|---|---|---|
+| Historique et sorties des [playbooks](Playbooks) | des hôtes qu'il voit | idem | tout |
+| Lire et **lancer** un playbook | non | si **tous** ses hôtes cibles lui sont accordés au niveau opérateur (sinon 404) | tout |
+| **Arrêt d'urgence**, annuler son lancement | non | oui | oui (tout lancement) |
+| Créer / modifier / supprimer, secrets, planifications, déclencheurs, webhooks, interrupteur général | non | non | oui |
+
+Un droit « lecteur » sur un hôte ne suffit pas à lancer un playbook qui le vise, même pour un compte opérateur.
+
 ## Créer un compte
 
 *Réglages → Utilisateurs* : identifiant, rôle, hôtes ou groupes accordés. Corvus génère un **mot de passe provisoire**, à changer à la

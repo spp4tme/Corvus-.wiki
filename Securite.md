@@ -96,6 +96,23 @@ session, seuls les services de push des navigateurs sont contactés.
 Authentification mutuelle Ed25519, aucune commande shell, actions nommées validées, droits opt-in, secrets jamais copiés :
 [L'agent : vue d'ensemble](Agent-vue-d-ensemble) et [Protocole](Agent-protocole).
 
+## Automatisation (playbooks) (1.3)
+
+Les [playbooks](Playbooks) sont l'endroit le plus dangereux de Corvus : des commandes partent vers vos machines **sans que personne ne regarde**. Les règles :
+
+- **Désactivée par défaut.** L'**interrupteur général** `automation.enabled` est faux à l'installation. Tant qu'un administrateur ne l'a pas activé (écran *Playbooks*, avec confirmation), **rien ne se lance** : ni à la main,
+  ni sur planning, alerte ou webhook, et les échéances passées pendant l'arrêt ne sont **jamais rejouées**. Chaque changement est journalisé ; l'éteindre **interrompt** ce qui tourne, et l'**arrêt d'urgence** (ouvert aux opérateurs :
+  il n'exécute rien) fait de même. *Pourquoi le défaut est « éteint » : une mise à jour ne doit jamais donner à votre installation un pouvoir qu'elle n'avait pas.*
+- **Sur l'hôte, par SSH, jamais dans Corvus** : aucune exécution de code dans le processus du serveur. Les hôtes Windows et « agent seul » sont refusés **à chaque exécution**.
+- **Injection** : paramètres toujours entre quotes POSIX, modèles refusés s'ils les placent entre quotes, dans un backtick, un commentaire ou un heredoc ; secrets transmis sur l'entrée standard (jamais dans `ps`), masqués partout.
+- **Un secret ne part jamais où l'opérateur le décide** (audit 1.3, gravité haute) : une commande qui utilise un secret n'accepte aucun paramètre libre (`string`, `path`, `host`).
+- **Bornes** : étapes, durées, sortie, concurrence (par hôte, globale, un seul lancement par playbook), fréquence (plafond **strict** du limiteur de débit sur le lancement, 5 minutes minimum entre deux déclenchements planifiés, coupe-circuit des alertes).
+- **Droits** : l'administrateur administre ; l'opérateur ne lance que ce dont **tous** les hôtes lui sont accordés (sinon 404) ; un playbook n'élève jamais les droits. Un lancement automatique exige `autoAutorise` et n'est jamais « danger ».
+- **Webhook entrant public** : jeton limité à un playbook, HMAC, horodatage, anti-rejeu, limites par IP et par jeton, refus uniformes. **Webhook sortant** : cible d'administrateur, pas de redirection, adresses lien-local refusées, jamais de sortie.
+- **Journal** : qui / quoi / où / résultat pour chaque exécution, **jamais** de sortie ni de valeur de secret.
+
+Rapport complet (trouvé, corrigé, vérifié, non testé) : [`docs/audit-1.3.0.md`](https://github.com/spp4tme/Corvus-/blob/main/docs/audit-1.3.0.md).
+
 ## Hôte « agent seul » (1.2.5)
 
 - Aucune connexion SSH n'est construite pour un tel hôte : la garde est dans `connectConfig` (point de passage unique), donc test, terminal, SFTP, supervision, Git, Docker et copie répondent `409 AGENT_ONLY`.

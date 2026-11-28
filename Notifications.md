@@ -88,6 +88,14 @@ PROMPT_COMMAND="__corvus_precmd${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 
 Pour zsh, utilisez les hooks `preexec` et `precmd` (`autoload -Uz add-zsh-hook`) sur le même principe.
 
+## Alertes de l'automatisation (1.3)
+
+Deux alertes viennent des [playbooks](Playbooks) et suivent le même chemin que les autres (liste des alertes, notification) :
+- **`playbook-failed`** : un playbook a échoué ou dépassé son délai ;
+- **`automation-circuit-breaker`** (critique) : un [déclencheur d'alerte](Planification-et-declencheurs#alerte--playbook) a été **désactivé** par le coupe-circuit.
+
+Elles ne peuvent **jamais** déclencher un playbook (aucune boucle). Un **webhook sortant** peut aussi prévenir n8n ou un autre outil de la fin d'un playbook.
+
 ## Limites
 
 - Corvus ne voit que la sortie des terminaux qu'il gère : la session doit exister côté serveur. C'est le cas tant qu'un onglet est

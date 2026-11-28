@@ -40,6 +40,17 @@ puis `sudo corvus restart`. Avec Docker, utilisez `-e` ou `docker-compose.yml`.
 | `TAILSCALE_BIN` | `tailscale` | Chemin du CLI Tailscale |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 
+## Automatisation (playbooks, 1.3)
+
+Aucune **nouvelle variable d'environnement** : l'interrupteur général (`automation.enabled`, faux par défaut), les secrets nommés, les planifications, les déclencheurs et les webhooks se règlent dans l'écran **Playbooks**
+(administrateur) et sont stockés en base (secrets chiffrés dans le coffre). Une variable existante les concerne :
+
+| Variable | Effet |
+|---|---|
+| `CORVUS_RATE_BACKUP_PER_MIN` (10) | plafond **strict** par compte et par IP, **partagé** entre les sauvegardes, le **lancement d'un playbook** et l'**arrêt d'urgence** |
+
+Le webhook entrant (`POST /api/hooks/run`) a ses propres limites (30 par minute et par IP, 6 par minute et par jeton), non réglables.
+
 ## Commandes
 
 | Commande | Rôle |
