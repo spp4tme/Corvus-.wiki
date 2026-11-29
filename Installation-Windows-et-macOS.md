@@ -70,20 +70,33 @@ Le binaire n'est **pas signé** (le script retire l'attribut de quarantaine). **
 
 ## Ajouter le terminal et les fichiers à un PC Windows (OpenSSH)
 
-L'agent donne les métriques et les processus. Pour **ouvrir un terminal** et **parcourir les fichiers** du PC, il faut un serveur SSH. Si « Fonctionnalités facultatives → OpenSSH Server » n'est pas proposé (ou échoue), installez la version de Microsoft par `winget`, dans un PowerShell **administrateur** :
+L'agent donne les métriques et les processus. Pour **ouvrir un terminal** et **parcourir les fichiers** du PC, il faut un serveur SSH. Si « Fonctionnalités facultatives → OpenSSH Server » n'est pas proposé (ou échoue), installez la
+version de Microsoft par `winget` :
 
 ```powershell
 winget install --id Microsoft.OpenSSH.Preview -e
-Set-Service sshd -StartupType Automatic
-Start-Service sshd
-# Ne laissez le port 22 joignable QUE depuis votre tailnet (adresses Tailscale 100.64.0.0/10) :
-Get-NetFirewallRule -DisplayName '*ssh*' | Select DisplayName, Enabled, Profile      # regardez ce qui existe déjà
-New-NetFirewallRule -Name sshd-tailscale -DisplayName 'OpenSSH (Tailscale seulement)' -Direction Inbound -Protocol TCP -LocalPort 22 -Action Allow -RemoteAddress 100.64.0.0/10
 ```
 
-Désactivez ensuite toute règle `ssh` plus large (`Disable-NetFirewallRule -DisplayName '…'`). Dans Corvus, modifiez l'hôte : adresse Tailscale du PC, **utilisateur = votre compte Windows**, mot de passe de ce compte
-(avec un compte Microsoft, c'est le mot de passe du compte, **pas** le code PIN) ou une clé. Le terminal ouvre `cmd.exe` ; les fonctions qui supposent un shell POSIX (supervision par SSH, Docker, playbooks) sont désactivées, et
-le SFTP utilise des chemins `/C:/Users/…`. *Validé avec Win32-OpenSSH 10.4 (binaires portables, clé) ; l'installation par `winget` ci-dessus n'a pas été rejouée telle quelle.*
+L'installateur **demande lui-même l'élévation** (fenêtre UAC) et **configure le service `sshd`** : démarrage automatique, déjà démarré. Rien d'autre n'est nécessaire (n'exécutez **pas** `Set-Service` / `Start-Service` : ils échouent
+sans droits d'administrateur et ne servent à rien). Vérifiez :
+
+```powershell
+Get-Service sshd                                   # Running / Automatic
+Test-NetConnection 100.x.y.z -Port 22              # votre adresse Tailscale : TcpTestSucceeded = True
+```
+
+**Pare-feu.** L'installateur crée la règle entrante « OpenSSH SSH Server Preview (sshd) » pour le profil réseau **Privé** seulement, avec « adresses distantes : n'importe laquelle ». Tailscale est en profil Privé, le Wi-Fi domestique
+est généralement **Public** : le port 22 n'est alors joignable que depuis le tailnet. Par prudence (si un réseau passait un jour en Privé), restreignez la règle à Tailscale, dans un PowerShell **ouvert en administrateur**
+(clic droit sur PowerShell → *Exécuter en tant qu'administrateur*) :
+
+```powershell
+Set-NetFirewallRule -DisplayName 'OpenSSH SSH Server Preview (sshd)' -RemoteAddress 100.64.0.0/10
+```
+
+Dans Corvus, modifiez l'hôte : adresse Tailscale du PC, port 22, méthode **Mot de passe** (ou clé), **utilisateur = votre compte Windows** et le mot de passe de ce compte (avec un compte Microsoft, c'est le mot de passe du compte,
+**pas** le code PIN). Le terminal ouvre `cmd.exe` ; les fonctions qui supposent un shell POSIX (supervision par SSH, Docker, playbooks) sont désactivées, et le SFTP utilise des chemins `/C:/Users/…`.
+*Validé : Win32-OpenSSH 10.4 sur un Windows 11 (installation par `winget`, service démarré, port 22 joignable par l'adresse Tailscale, bannière SSH ; terminal et SFTP essayés avec la version portable et une clé). Pas essayé
+avec l'authentification par mot de passe d'un compte Microsoft.*
 
 ## PC Linux
 
