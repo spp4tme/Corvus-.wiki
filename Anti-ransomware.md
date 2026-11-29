@@ -37,6 +37,11 @@ Pour chaque fichier changé, l'agent calcule l'**entropie de Shannon** des 64 pr
 - Un candidat n'est retenu que s'il a son dossier courant ou un fichier ouvert dans les dossiers touchés ; les démons critiques (bases de
   données, Docker, journal, cron) ne sont **jamais** proposés (correction issue d'un essai réel où le `checkpointer` de PostgreSQL avait
   été désigné à tort).
+- **Démon critique** = nom connu **et** binaire dans un dossier système (`/usr`, `/bin`, `/sbin`, `/lib`). Un programme qui s'appelle
+  simplement `postgres` depuis `/tmp` ou `/home` n'est pas protégé : un rançongiciel ne peut pas s'abriter en se renommant.
+- **Deuxième barrière (version qui suivra la 1.3.1)** : si un démon critique est quand même désigné (ancien agent, erreur
+  d'attribution), **le serveur refuse de le geler** (l'alerte l'indique : « gel automatique refusé ») et **l'agent refuse lui aussi**
+  tout gel d'un démon critique. L'isolement réseau, lui, s'applique normalement.
 
 ## Essai sans risque
 

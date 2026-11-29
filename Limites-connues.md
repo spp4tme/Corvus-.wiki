@@ -76,6 +76,10 @@ Détails dans l'[audit 1.1.0](https://github.com/spp4tme/Corvus-/blob/main/docs/
 - la restauration d'une **sauvegarde** n'est pas bornée en taille (administrateur seulement, sauvegarde chiffrée) ;
 - `GET /api/auth/status` indique la version de Corvus sans authentification ;
 - le **proxy web** n'authentifie pas les certificats des services du tailnet (le transport reste protégé par WireGuard).
+- les **démons critiques** jamais gelés sont reconnus par **nom + dossier système** : un programme malveillant installé par root dans
+  `/usr` sous le nom `postgres` ne serait pas gelé automatiquement (root peut de toute façon bien pire). La liste est fixe, non réglable ;
+  hors de cette liste, une autre base de données ou un service maison peut encore être gelé automatiquement à tort. Le refus de gel
+  (serveur et agent) est couvert par des tests automatiques, **pas encore observé sur une machine réelle**.
 
 ## Usage
 

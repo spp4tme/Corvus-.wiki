@@ -24,7 +24,9 @@ Trois actions sont possibles sur un processus, réservées à l'**administrateur
 | Arrêter | SIGKILL |
 
 L'agent **refuse** : un pid ≤ 1, un `start` qui ne correspond plus (pid réutilisé), un thread noyau, les processus protégés (`systemd`,
-`sshd`, `tailscaled`, `corvus-agent`…), et l'agent lui-même ou ses ancêtres.
+`sshd`, `tailscaled`, `corvus-agent`…), et l'agent lui-même ou ses ancêtres. Depuis la version qui suivra la 1.3.1, il refuse aussi de
+**geler** un démon système critique (base de données, Docker, journal, cron… installé dans `/usr`, `/bin`, `/sbin` ou `/lib`) : figé, il
+bloquerait tout le service. **Arrêter** reste possible.
 
 ## Empreinte du normal
 
@@ -38,7 +40,8 @@ Pendant `BEHAVIOR_LEARN_DAYS` jours (14 par défaut), Corvus apprend le **normal
 Ensuite, un élément **jamais vu** déclenche une alerte push et rejoint la liste **« À examiner »** ; **Autoriser** l'apprend.
 
 Si l'élément apparaît pendant une **heure habituellement calme** (moins de 1 % de l'activité apprise), l'alerte est **critique** et, si
-vous avez activé l'option pour l'hôte, le programme est **gelé** en attendant votre décision.
+vous avez activé l'option pour l'hôte, le programme est **gelé** en attendant votre décision — sauf s'il s'agit d'un démon système
+critique : le gel est alors refusé et noté dans le journal (`auto-freeze-refused`).
 
 > **Règles et statistiques, aucune IA.**
 
