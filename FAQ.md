@@ -81,5 +81,17 @@ Il fonctionne, mais les secrets de vos hôtes sont chiffrés avec une clé stock
 ### Comment mettre à jour ?
 [Mise à jour et désinstallation](Mise-a-jour-et-desinstallation). Vos données sont conservées.
 
+### Mon score de posture est de 100 : mon hôte est-il sûr ?
+Pas forcément. Regardez la **couverture** : les contrôles « non vérifiables » (pas de `sudo -n`, outil absent) et « non applicables » ne pénalisent pas le score, mais ils ne prouvent rien non plus. Et ces contrôles sont une trentaine de bonnes pratiques, pas un référentiel. [Audit de posture](Audit-de-posture).
+
+### Pourquoi « non vérifiable » plutôt que « en échec » ?
+Parce que ne pas pouvoir lire un fichier de root n'est pas une faille. Donnez à Corvus un `sudo -n` limité (écran Admin → Sudo) pour que ces contrôles puissent être mesurés. Corvus ne demande jamais de mot de passe sudo.
+
+### Une correction peut-elle me couper l'accès à l'hôte ?
+Elle peut, et c'est pourquoi Corvus pose d'abord **sur l'hôte** une minuterie qui restaure la configuration si l'accès ne revient pas. Vous devez de plus retaper le nom de l'hôte. Ce filet a été testé avec un hôte simulé, pas sur un vrai `sshd` : gardez une console de secours. [Audit de posture](Audit-de-posture).
+
+### Corvus peut-il redémarrer mes hôtes après une mise à jour ?
+Non, jamais. Il indique qu'un redémarrage est nécessaire. [Mises à jour des hôtes](Mises-a-jour-des-hotes).
+
 ### Comment signaler un bug ou proposer une amélioration ?
 Une issue sur <https://github.com/spp4tme/Corvus-/issues>. Voir aussi [Contribuer](Contribuer).

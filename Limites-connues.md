@@ -105,3 +105,15 @@ Détails dans l'[audit 1.1.0](https://github.com/spp4tme/Corvus-/blob/main/docs/
 - **Host keys** : en TOFU, la toute première connexion fait confiance à la clé présentée.
 - **Annulation de commande** : ne couvre que les fichiers déductibles des arguments (voir [Barre de commande](Barre-de-commande)).
 - **Prévisualisation** : réseau, bases de données, services et processus ne sont pas simulés (voir [Prévisualiser](Previsualiser)).
+
+## Conformité et mises à jour (1.4)
+
+- **Distributions** : les contrôles, les analyseurs de mises à jour et les corrections ont été écrits d'après la documentation des outils et essayés sur des **sorties simulées** (Debian, Fedora, Alpine, Arch, SUSE) et avec un faux `sshd` (vrai `bash`). **Aucune vraie machine Debian, Fedora, Alpine, Arch ou SUSE n'a été testée.**
+- **Pas un référentiel** : une trentaine de contrôles inspirés de bonnes pratiques ; ils n'atteignent aucune certification et ne remplacent pas un audit. Pas de service de vulnérabilités externe, pas d'analyse des applications, pas de scanner de ports externe.
+- **Sans `sudo -n`** : les contrôles qui lisent des fichiers de root (`/etc/shadow`, `sudoers`, configuration SSH effective, règles du pare-feu) sont « non vérifiables ». `sudoers.d/` n'est pas lu.
+- **Linux seulement** : hôtes Windows et « agent seul » non applicables (grisés).
+- **Mises à jour** : redémarrage nécessaire non détecté hors `apt` et `dnf` ; mises à jour de sécurité identifiées pour `apt`, `dnf` et `zypper` seulement ; « sécurité seulement » impossible avec `apt`, `yum`, `apk`, `pacman`. L'analyse repose sur le cache de l'hôte (aucune actualisation).
+- **Instantané avant mise à jour** (Proxmox, Rembobiner) : **non intégré**, l'option est refusée.
+- **Sortie des mises à jour** : conservée en mémoire seulement (perdue au redémarrage de Corvus) ; au redémarrage, une application en cours est marquée « interrompue » (la transaction, elle, a pu se terminer sur l'hôte).
+- **Retour arrière** : la minuterie de l'hôte est un `sleep` détaché ; elle ne survit pas à un redémarrage de l'hôte. Sa fiabilité sur un vrai `sshd` n'a pas été éprouvée (testée avec un hôte simulé).
+- **Corrections** : jamais automatiques ; elles exigent l'administrateur de l'hôte et l'interrupteur général des playbooks.

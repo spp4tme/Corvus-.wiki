@@ -107,6 +107,16 @@ Un enregistrement qui n'est pas à vous (ou d'un hôte devenu inaccessible) rép
 | `GET xray/live` | lecteur |
 | `POST xray/proc` (geler, dégeler, arrêter) | **administrateur de l'hôte** (depuis la 1.1) |
 
+### Posture et mises à jour (1.4)
+`GET /api/posture/checks` · `GET /api/posture/fleet` · `GET /api/posture/report?format=html|json` · `POST /api/posture/fleet/audit {hostIds|group}` (opérateur sur **tous**) ·
+`PUT /api/posture/exceptions {checkId, justification}` · `DELETE /api/posture/exceptions/:checkId` (administrateur) ·
+`GET /api/hosts/:id/posture` · `…/posture/history` · `…/posture/diff?audit=` · `…/posture/audits/:auditId` · `…/posture/report?format=` (lecteur) ·
+`POST /api/hosts/:id/posture/audit` (opérateur) · `PUT /api/hosts/:id/posture/profile {profile}` · `PUT …/posture/exceptions` · `DELETE …/posture/exceptions/:checkId` (administrateur de l'hôte) ·
+`GET|POST /api/hosts/:id/posture/fix/:checkId` (plan ; lancement avec `{confirm: true, hostName}`) · `GET …/posture/fixes/:fixId` ·
+`GET /api/updates/fleet` · `GET|PUT /api/updates/window` (PUT : administrateur) · `GET /api/hosts/:id/updates` · `POST …/updates/scan` · `POST …/updates/apply {confirm: true, securityOnly?}` (opérateur) ·
+`POST /api/updates/apply {hostIds|group, confirm: true}` · `GET /api/updates/runs/:runId?since=` · `POST /api/updates/runs/:runId/cancel`.
+Voir [Audit de posture](Audit-de-posture) et [Mises à jour des hôtes](Mises-a-jour-des-hotes).
+
 ### Divers
 `GET /api/journal?type=&hostId=&limit=&before=` (vos actions et vos hôtes ; l'administrateur voit tout) ·
 `GET /api/journal/verify` (administrateur) · `GET /api/system/status` · `GET /api/health` (public) ·

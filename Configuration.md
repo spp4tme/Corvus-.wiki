@@ -51,6 +51,10 @@ Aucune **nouvelle variable d'environnement** : l'interrupteur général (`automa
 
 Le webhook entrant (`POST /api/hooks/run`) a ses propres limites (30 par minute et par IP, 6 par minute et par jeton), non réglables.
 
+## Posture et mises à jour (1.4)
+
+Aucun réglage de `config.json` : tout se règle dans l'interface. L'**administrateur** choisit le profil de chaque hôte et ses exceptions justifiées (écran *Conformité*) et, facultativement, une **fenêtre de maintenance** pour les mises à jour (`GET/PUT /api/updates/window`, heure UTC). Les **corrections guidées** exigent l'**interrupteur général des playbooks** (voir ci-dessus). L'audit et l'application de mises à jour utilisent le plafond **strict** du limiteur de débit.
+
 ## Commandes
 
 | Commande | Rôle |

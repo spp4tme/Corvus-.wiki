@@ -32,6 +32,10 @@
 - [Playbooks](Playbooks)
 - [Planification et déclencheurs](Planification-et-declencheurs)
 
+**Nouveau en 1.4**
+- [Audit de posture](Audit-de-posture)
+- [Mises à jour des hôtes](Mises-a-jour-des-hotes)
+
 **Nouveau en 1.2**
 - [Agent Windows et macOS](Installation-Windows-et-macOS)
 

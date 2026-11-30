@@ -27,6 +27,7 @@ prévisualiser une commande risquée, radiographier les processus, détecter l'i
 | L'utiliser depuis le téléphone, en HTTPS | [Tailscale et PWA](Tailscale-et-PWA) |
 | Protéger un hôte avec l'agent | [L'agent : vue d'ensemble](Agent-vue-d-ensemble) puis [installation de l'agent](Agent-installation) |
 | Automatiser des commandes sur vos hôtes (1.3) | [Playbooks](Playbooks), [Planification et déclencheurs](Planification-et-declencheurs) |
+| Mesurer et améliorer la sécurité de vos hôtes, gérer les mises à jour (1.4) | [Audit de posture](Audit-de-posture), [Mises à jour des hôtes](Mises-a-jour-des-hotes) |
 | Mettre l'agent sur Windows ou macOS (1.2) | [Installation sur Windows et macOS](Installation-Windows-et-macOS) |
 | Comparer une configuration entre hôtes | [Comparer](Comparer) |
 | Envoyer une photo vers un hôte | [Partager vers Corvus](Partager-vers-Corvus), [Raccourci iPhone](Raccourci-iPhone) |

@@ -113,6 +113,10 @@ Le journal d'audit enregistre qui / quoi / où / résultat, **jamais** le conten
 
 **Vérifier l'état avec l'agent, puis agir** : `{ "agent": { "action": "xray.live" } }` suivi d'une étape `run`.
 
+## Playbooks de correction (posture, 1.4)
+
+Les [corrections guidées](Audit-de-posture) passent par ce moteur : leurs playbooks sont **fabriqués par Corvus** à partir d'un catalogue fermé (jamais d'un texte libre), nommés « Posture-fix … » et **réservés** : la route générique `/api/automation/playbooks/:id/run` refuse de les lancer (pour tout le monde), car il leur manquerait la confirmation renforcée (nom de l'hôte retapé), l'exigence « administrateur de l'hôte » et la vérification de l'accès par une nouvelle connexion. Ils ne sont jamais `autoAutorise`.
+
 ## Ce qui est validé, et ce qui ne l'est pas
 
 Validé par des tests : validation, injection (vrai shell), masquage, exécuteur (délai, annulation, sortie géante, concurrence) contre le **faux sshd** (qui lance un vrai `bash`), droits (4 rôles, hôte non accordé,

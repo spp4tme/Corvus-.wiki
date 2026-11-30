@@ -113,6 +113,20 @@ Les [playbooks](Playbooks) sont l'endroit le plus dangereux de Corvus : des comm
 
 Rapport complet (trouvé, corrigé, vérifié, non testé) : [`docs/audit-1.3.0.md`](https://github.com/spp4tme/Corvus-/blob/main/docs/audit-1.3.0.md).
 
+## Audit de posture et mises à jour (1.4)
+
+Détail et limites : [Audit de posture](Audit-de-posture), [Mises à jour des hôtes](Mises-a-jour-des-hotes).
+
+- **Lecture seule, par construction.** Un contrôle est une liste d'arguments (jamais un texte shell), entourée de quotes par Corvus et validée contre une **liste blanche fermée** au chargement ET à chaque exécution. Les empreintes de mots de passe ne quittent jamais l'hôte ; rien de brut n'est conservé.
+- **Droits** : lecteur = lire ; opérateur = auditer, analyser et appliquer des mises à jour (un groupe n'est traité que si **tous** ses hôtes lui sont accordés, sinon 404 et rien ne part) ; administrateur = profil, exceptions justifiées, corrections guidées et fenêtre de maintenance. Hôte non accordé = 404.
+- **Jamais de mot de passe sudo** : seul `sudo -n` est utilisé ; sans lui, les contrôles concernés sont « non vérifiables » (et non en échec).
+- **Corrections** : confirmation renforcée (nom de l'hôte retapé), filet de retour arrière posé **sur l'hôte** avant tout changement qui peut couper l'accès, vérification par une **nouvelle connexion** ; jamais automatiques. Audit 1.4 (gravité haute) : les playbooks de correction étaient lançables par la route générique des playbooks, sans ces garde-fous ; ils sont désormais **réservés**.
+- **Mises à jour** : listes fermées de commandes, un verrou par hôte, annulation seulement entre deux transactions, jamais de redémarrage automatique, verrous dpkg/rpm expliqués et jamais forcés.
+- **Rapports** : page HTML autonome (aucun script, aucune ressource externe, CSP stricte), contenu d'hôte échappé, aucun secret, aucune adresse.
+- **Limiteur de débit** : audit et application de mises à jour passent par le plafond **strict**.
+
+Rapport complet (trouvé, corrigé, vérifié, non testé) : [`docs/audit-1.4.0.md`](https://github.com/spp4tme/Corvus-/blob/main/docs/audit-1.4.0.md).
+
 ## Hôte « agent seul » (1.2.5)
 
 - Aucune connexion SSH n'est construite pour un tel hôte : la garde est dans `connectConfig` (point de passage unique), donc test, terminal, SFTP, supervision, Git, Docker et copie répondent `409 AGENT_ONLY`.
