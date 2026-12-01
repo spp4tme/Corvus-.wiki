@@ -91,6 +91,13 @@ bac à sable sans `allow-same-origin`.
 VAPID (ES256), push **sans contenu** (le détail est récupéré avec la session), limité à une notification de terminal toutes les 3 s par
 session, seuls les services de push des navigateurs sont contactés.
 
+Depuis la 1.4.2 ([Notifications](Notifications#que-recevoir--142)) : un compte ne reçoit **que ce que le journal lui montrerait**, et ces
+droits sont **revérifiés au moment de la livraison** (audit 1.4.2 : un accès retiré pendant qu'une notification attendait dans la file d'un
+appareil ne la laisse plus passer). Chaque appareil a sa file (bornée : 50 notifications, 15 minutes) ; au plus 20 notifications par minute et
+par compte. Les alertes **critiques** sont toujours envoyées ; aucun réglage de compte ni d'hôte ne les coupe. Les préférences se règlent
+pour **son propre compte** uniquement (clés validées contre le catalogue). Couper les alertes d'un hôte est réservé à l'administrateur de
+l'hôte et journalisé.
+
 ## L'agent
 
 Authentification mutuelle Ed25519, aucune commande shell, actions nommées validées, droits opt-in, secrets jamais copiés :

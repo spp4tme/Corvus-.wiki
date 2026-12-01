@@ -91,7 +91,12 @@ Un enregistrement qui n'est pas à vous (ou d'un hôte devenu inaccessible) rép
 |---|---|
 | `GET /api/alerts?open=1` | lecteur (ses hôtes) |
 | `POST /api/alerts/:id/ack` | opérateur |
-| `GET /api/push/latest` | détail de la dernière notification + `actions[]` calculées pour **votre** compte (`open`, `ack`, `isolate`) |
+| `POST /api/alerts/ack-all` `{"confirm":true}` | opérateur — acquitte les alertes ouvertes **que vous voyez** (5 000 au plus) ; rien n'est supprimé (1.4.2) |
+| `GET /api/push/latest?endpoint=…` | prochaine notification de **cet appareil** (son abonnement push) + `actions[]` calculées pour **votre** compte (`open`, `ack`, `isolate`) ; droits revérifiés à la livraison (1.4.2) |
+| `GET /api/notifications/prefs` | lecteur — vos préférences de notification (catalogue avec l'état effectif) (1.4.2) |
+| `PUT /api/notifications/prefs` `{"prefs":{"git":true,"admin.host-update":false,"self":true}}` | lecteur — **vos** préférences seulement ; clés du catalogue, valeur `true`, `false` ou `null` (défaut) (1.4.2) |
+| `DELETE /api/notifications/prefs` `{"confirm":true}` | lecteur — retour aux réglages par défaut (1.4.2) |
+| `PATCH /api/hosts/:id` `{"alertsMuted":true}` | **administrateur de l'hôte** — couper les alertes non critiques de l'hôte (1.4.2) |
 | `GET /api/hosts/:id/isolation` | lecteur |
 | `POST /api/hosts/:id/isolation` `{"action":"isolate","ttlSec":900,"confirm":true}` ou `{"action":"release","confirm":true}` | **administrateur de l'hôte** |
 

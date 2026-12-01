@@ -33,7 +33,7 @@ flowchart LR
 | **Comparer** *(1.1)* | Un fichier de configuration lu sur 2 à 5 hôtes, différences côte à côte, valeurs sensibles masquées. [Détails](Comparer). |
 | **Partager vers Corvus** *(1.1)* | Envoyer une photo ou un fichier depuis le menu Partager (Android, ordinateur) ; iPhone : [Raccourci Apple](Raccourci-iPhone). [Détails](Partager-vers-Corvus). |
 | **Services web** | Ouvre une interface web privée du tailnet via un proxy isolé. |
-| **Notifications** | Push quand une commande longue se termine ou qu'une alerte survient, avec les boutons **Ouvrir**, **Acquitter** et **Isoler…** (1.1). Voir [Notifications](Notifications). |
+| **Notifications** | Push pour **chaque événement du journal et chaque alerte**, au choix de chaque compte (par catégorie ou événement, 1.4.2), avec les boutons **Ouvrir**, **Acquitter** et **Isoler…** (1.1) ; alertes coupées par hôte ; « Tout acquitter » dans le Journal. Voir [Notifications](Notifications). |
 | **Dictée vocale** | Dictée, commandes parlées et symboles (Web Speech API). |
 
 Interface **mobile d'abord** : thème sombre, cibles tactiles ≥ 44 px, zones sûres iOS, clavier virtuel qui ne masque pas le terminal.

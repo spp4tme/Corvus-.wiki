@@ -62,6 +62,8 @@ voit les programmes lancés en moins de 2 s ; une écriture déclenche aussitôt
   Sur Android et ordinateur, la fonction est testée par des tests automatiques mais **n'a pas été essayée sur un vrai téléphone** ; en particulier, le refus des dépôts venus d'un
   autre site s'appuie sur l'en-tête `Sec-Fetch-Site`, dont la valeur pour le menu Partager n'a pas été observée.
 - **Boutons des notifications** : seule la logique est testée ; l'affichage n'a pas été vérifié sur un vrai appareil (iOS les ignore).
+- **Notifications par événement (1.4.2)** : testées automatiquement et l'écran Réglages dans Chrome ; la réception sur un vrai téléphone n'a pas été
+  vérifiée. Les files des appareils sont en mémoire : un redémarrage de Corvus oublie les notifications pas encore récupérées.
 - **Copie d'hôte à hôte** : testée contre le faux serveur SFTP ; les droits d'origine (`chmod`) ne sont donc pas vérifiés, ni le comportement contre un vrai OpenSSH.
 - **Comparer** : 512 Ko et 20 000 lignes par fichier ; texte UTF-8 seulement.
 - **Recherche dans les replays** : texte cherché tel quel (pas d'expression régulière) ; sur de très longues sessions ou beaucoup de sessions, la recherche s'arrête à son budget de temps et demande d'affiner.
