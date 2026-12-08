@@ -49,12 +49,13 @@ Pour les contrôles qui s'y prêtent (réglages SSH, pare-feu ufw, services obso
 - l'**interrupteur général des playbooks** activé (voir [Playbooks](Playbooks)) ;
 - un contrôle **réellement en échec** au dernier audit.
 
-Une correction qui peut **couper l'accès** (SSH, pare-feu) pose d'abord, **sur l'hôte**, un filet :
+Une correction qui peut **couper l'accès** (SSH, pare-feu) pose d'abord, **sur l'hôte**, un filet. Depuis la **1.4.4**, tout ce filet vit dans un **dossier privé** `/var/lib/corvus-rb-<identifiant>/` (propriété de root, mode 700), **jamais dans `/var/tmp` ni `/tmp`** : ces dossiers sont partagés, et un compte local hostile pouvait y créer à l'avance les fichiers du filet (voir [Sécurité](Securite)). Chaque étape **échoue fermée** : si le filet ne peut pas être posé et vérifié, **rien n'est modifié** et la correction s'arrête en « échec ».
 
-1. sauvegarde de la configuration ;
-2. une **minuterie détachée** (180 s) qui restaurera la sauvegarde et rechargera le service **même si la session SSH tombe** ;
+0. création du **dossier privé** (sans `-p` : un dossier ou un lien déjà présent est refusé), puis vérification : c'est un dossier, pas un lien, et il appartient à root ;
+1. sauvegarde de la configuration, dans ce dossier ;
+2. une **minuterie détachée** (180 s) qui restaurera la sauvegarde et rechargera le service **même si la session SSH tombe**. Son script n'est lancé que s'il appartient à root et n'est modifiable que par lui ; Corvus **vérifie ensuite que la minuterie tourne** (PID vivant, ligne de commande = le script attendu) avant de toucher à quoi que ce soit ;
 3. le changement, validé (`sshd -t`) — en cas de refus, restauration immédiate ;
-4. Corvus ouvre une **nouvelle connexion** : réussie, il désarme la minuterie ; échouée, la minuterie de l'hôte **rend l'accès toute seule** et Corvus l'écrit (« accès coupé : configuration restaurée automatiquement »). Si l'hôte ne revient pas, il le dit aussi (« lost ») et indique quoi restaurer à la console.
+4. Corvus ouvre une **nouvelle connexion** : réussie, il désarme la minuterie (en ne tuant **que** le processus qu'il a lancé : le PID est lu dans le dossier privé et vérifié) ; échouée, la minuterie de l'hôte **rend l'accès toute seule** et Corvus l'écrit (« accès coupé : configuration restaurée automatiquement »). Si l'hôte ne revient pas, il le dit aussi (« lost ») et indique quoi restaurer à la console : `/var/lib/corvus-rb-<identifiant>/bak`.
 
 Aucune correction n'est **jamais automatique** : ni planifiée, ni déclenchée par une alerte (`autoAutorise` reste faux). Les playbooks fabriqués pour les corrections sont **réservés** : la route générique des playbooks refuse de les lancer (audit 1.4).
 
@@ -84,4 +85,4 @@ SSH : connexion root directe, authentification par mot de passe, mots de passe v
 
 Validé par des tests : liste blanche (dont de nombreuses tentatives de glisser une commande modifiante), chaque contrôle sur sortie conforme / non conforme / illisible / non vérifiable, moteur contre un vrai shell, droits (4 rôles + hôte non accordé), variantes de casse, rapports, interface dans un vrai navigateur, et le scénario « **accès coupé → retour arrière automatique** » avec un hôte simulé (faux sshd, vrai bash).
 
-**Pas validé** : les contrôles et corrections sur de **vraies** machines Debian, Fedora, Alpine ou Arch (les sorties de test sont écrites d'après la documentation des outils) ; le retour arrière sur un **vrai** `sshd` ; le comportement de `sudo -n` selon la configuration réelle de chaque hôte. Voir [Limites connues](Limites-connues).
+**Pas validé** : les contrôles et corrections sur de **vraies** machines Debian, Fedora, Alpine ou Arch (les sorties de test sont écrites d'après la documentation des outils) ; le retour arrière sur un **vrai** `sshd` ; le comportement de `sudo -n` selon la configuration réelle de chaque hôte. Voir [Limites connues](Limites-connues). Depuis la 1.4.4, le **dossier privé du filet** (`/var/lib/corvus-rb-…`, propriétaire, ligne de commande de la minuterie) n'a été exécuté pour de bon que par la CI Linux, jamais sur un vrai hôte.
